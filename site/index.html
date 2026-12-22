@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyRegApp: U.S. bank regulations</title>
+<meta name="description" content="A free reference to U.S. bank capital and liquidity regulations: what each rule requires, who it applies to and where it stands.">
+<meta name="theme-color" content="#0a0a0e">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" href="/icon192.png">
+<link rel="apple-touch-icon" href="/icon192.png">
+<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<link rel="modulepreload" href="/format.js">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#/">My<b>Reg</b>App</a>
+  <nav aria-label="Main">
+    <a href="#/">Regulations</a>
+    <a href="#/guide" hidden>Guide</a>
+    <a href="#/timeline">Timeline</a>
+    <a href="#/glossary">Glossary</a>
+  </nav>
+  <input id="search" type="search" placeholder="Search rules and terms" aria-label="Search all pages and the glossary" aria-keyshortcuts="/" autocomplete="off" enterkeyhint="search">
+</header>
+<div class="layout">
+  <aside id="sidebar" aria-label="All regulations"></aside>
+  <main id="main" tabindex="-1">
+    <p>Loading…</p>
+    <noscript><p>This site needs JavaScript. The pages are also readable as plain text, for example <a href="/pages/lcr.md">the LCR page</a>.</p></noscript>
+  </main>
+</div>
+<footer>
+  <button id="theme" type="button">Switch light or dark</button>
+  <p>Site by <a href="mailto:jackarohan@gmail.com">Jack Rohan</a> · Not legal advice</p>
+</footer>
+<div id="tip" popover tabindex="-1" autofocus></div>
+</body>
+</html>

@@ -1,145 +1,39 @@
-# MyRegApp — Claude Project Context
+# MyRegApp: project guide
 
-## What This Is
+A free, searchable reference to U.S. bank capital and liquidity rules at myreg.app, for bank treasury and regulatory readers. One maintainer. Static files on Netlify, no server, no database, no framework, no packages, no build step that changes files.
 
-MyRegApp is a free Progressive Web App (PWA) — a searchable reference guide to U.S. banking capital and liquidity regulations. It covers 20 regulations across capital, liquidity, structural/prudential, and legislative categories. The app is a side project by Jack Rohan (jackarohan@gmail.com), deployed as a static site on Netlify.
+## Where things are
 
-**Live features:** cross-references between regulations, calculation deep dives with worked examples, structured data tables, a glossary with tooltip system, a regulatory Timeline (historical + outlook), the Basel III Endgame Explorer (a labeled snapshot of the March 2026 reproposal), dark/light mode, print stylesheet, PWA/offline support.
+| Path | What it is |
+|---|---|
+| `site/` | The only folder Netlify publishes |
+| `site/pages/<id>.md` | One page per rule: how the rule works today. Settled content only |
+| `site/status.json` | Everything that moves: per page, the last-checked date, where the rule stands, and what is next |
+| `site/glossary.md` | One line per term |
+| `site/guide.json` | Every number in the final rule guide, with rule section and PDF page |
+| `site/format.js` | Page list and Markdown parser, shared by the app and the check |
+| `site/app.js`, `guide.js`, `sec-sa.js`, `style.css`, `sw.js` | The app, the guide, the securitization formula, styles, offline support |
+| `scripts/check.mjs` | The check. Run `node scripts/check.mjs` before every push |
+| `scripts/guide-test.mjs` | Tests for the guide's numbers and formula |
+| `scripts/watch.mjs` | The weekly rule watcher, run by `.github/workflows/watch.yml` |
+| `docs/content-style-guide.md` | How to write pages, and the file formats |
 
-**Current version:** v8.0.0 (content as of July 2026 — see `META` in `data/regulations.js`).
+## Making a change
 
-**Design stance:** the site is a *static reference through time*, not a news site. Content is written to stay true without maintenance (see `docs/content-style-guide.md`). There is exactly one freshness anchor — `META.asOf` — and no "new"/"pending"-style live signals.
+- **A rule changed:** run `/update-page <page or issue>`. It normally touches two files: the page and `site/status.json`.
+- **By hand or from a phone:** edit a file under `site/` on GitHub and commit to main. Netlify runs the check first. If the check fails, the old site stays up and GitHub shows a red cross on the commit with the file and line.
+- Nothing needs a version number or a cache bump. Dates live only in `site/status.json`. Offline support is network-first, so an edit shows on the next load.
+- To undo a change: `git revert <commit>` and push. The site before the December 2026 rebuild is the tag `before-overhaul`.
 
----
+## What watches the site
 
-## Architecture
+Every Monday the watcher compares each page's `cfr` and `watch` lines with agency press releases, the Federal Register and the eCFR. It opens one GitHub issue per real change, labeled `rule-watch`, naming the page. It also reports dates in `site/status.json` that have passed and pages not checked in 12 months. A source that fails gets its own issue. No issue means nothing changed.
 
-### Stack
-- **Frontend:** React 18 (via CDN) with in-browser Babel compilation — no build step
-- **Entry point:** Single `index.html` (~1,640 lines) containing all CSS, React components, and app logic
-- **Data files:** Three JS files loaded via `<script>` tags, each exporting a global variable:
-  - `data/regulations.js` → `const META = {version, asOf}` + `const R = [...]` (array of regulation objects)
-  - `data/glossary.js` → `const G = {...}` (term → definition map, ~101 terms)
-  - `data/basel3explorer.js` → `const B3E = {...}` (Endgame Explorer sections/changes data)
-- **PWA:** `sw.js` (service worker) + `manifest.json` + icon PNGs at root
-- **Fonts:** DM Sans + DM Mono via Google Fonts CDN
-- **Hosting:** Netlify static deployment (no server, no database)
+## Rules for edits
 
-### Deployment File Structure
-
-> **CRITICAL:** Data files must live ONLY in `data/`. Duplicating them at root causes black-screen deployment failures. The service worker's `APP_SHELL` array references `/data/regulations.js`, `/data/glossary.js`, `/data/basel3explorer.js`.
-
-### Views
-`RegulationsView` (browse + detail), `TimelineView` (single chronology, built from `reg.timeline` data), `BaselExplorer`, `GlossaryView`. Desktop nav: Regulations · Timeline · Basel Explorer · Glossary. Mobile bottom tabs: Regs · Timeline · Glossary · More (Explorer lives in the More sheet). Legacy `#/changing` hashes redirect to the Timeline.
-
----
-
-## Key Patterns & Conventions
-
-### Cross-References
-Regulation content uses `{{ref:regId}}` tags in text strings. The `SmartText` component parses these and renders them as clickable links that navigate to the referenced regulation. A `stripRefs()` utility strips them for plain-text contexts (search, print).
-
-### Glossary Tooltips
-Terms in content are wrapped in `<span class="gterm">` elements. The tooltip system uses `ReactDOM.createPortal` with `getBoundingClientRect()`-based positioning and an inline arrow `<span>` (not CSS `::after` pseudo-elements).
-
-### Navigation
-- Hash-based routing: `#/regulations/<regId>/<subIdx>` for regulation detail, plus `#/timeline`, `#/explorer`, `#/glossary` (legacy `#/changing` redirects to the timeline)
-- A `navTick` state counter pattern prevents cursor-flickering `useEffect` bugs — increment `navTick` to trigger navigation side effects rather than depending on the target ID directly
-- `navTarget` ref holds the pending regulation ID for cross-view navigation
-
-### State Persistence
-- `usePersistedState` hook wraps `localStorage` with `mra_` key prefix
-- Persisted: theme, font size, last viewed regulation
-- The `ls()` / `lsSet()` helpers handle JSON parse/stringify with try/catch
-
-### Subsection Navigation
-Uses multi-layer defensive guards: clamping, fallbacks, and null checks to prevent out-of-bounds crashes when navigating subsections.
-
-### Subsection Badges
-`SUB_BADGES` in `index.html` keys badges on the sub's `kind` field (`requirements` / `calc` / `outlook`) — never on title strings, which silently break on typographic changes.
-
-### Theming
-- CSS custom properties on `:root` (dark) and `[data-theme="light"]` (light)
-- Color palette: amber (`#f59e0b`) as accent on dark (`#0a0a0e`) background
-- Font sizing uses CSS custom properties (`--text-xs` through `--text-xl`) in relative `em` units
-- Icon and structural sizes remain fixed in `px`
-
-### Unicode in JSX
-`\uXXXX` escape sequences in JSX text content and string attributes render literally as the escape string. Always use actual Unicode characters instead (e.g., the real `—` character, not the six characters `\u2014`, in JSX text — though a `{"\u2014"}` JSX expression is fine).
-
----
-
-## Data File Schemas
-
-### regulations.js — `META` + `R` array
-```js
-const META = {version: "8.0.0", asOf: "July 2026"};  // single source for footer version + as-of date
-
-// R entries:
-{
-  id: "cap-adequacy",       // URL-safe slug, used in hash routes and cross-refs
-  cat: "Capital",            // "Capital" | "Liquidity" | "Structural & Prudential" | "Legislation & Community"
-  title: "Capital Adequacy Requirements",  // Full display title
-  st: "Capital Adequacy",   // Short title for nav/sidebar
-  icon: "🏛",               // Emoji icon
-  sum: "...",                // One-sentence abstract (must NOT restate Overview's first paragraph)
-  subs: [                    // Canonical order: Overview → Scope & Applicability → Requirements
-    {                        //   → How It's Calculated (optional) → Key Concepts → Outlook
-      kind: "requirements",  // Optional: "requirements" | "calc" | "outlook" — drives badges + Outlook timeline block
-      t: "Overview",         // Subsection title
-      c: ["...", "..."],     // Content paragraphs (may contain {{ref:id}} tags and glossary terms)
-      kp: ["...", "..."],    // Key points (skim layer — intentionally restates paragraphs)
-      cite: [{type, auth, pin}],  // Optional regulatory citations
-      tables: [{...}]        // Optional structured tables
-    }
-  ],
-  timeline: [                // Per-reg chronology; feeds both TimelineView and the Outlook section's Key Dates block
-    {y: 2026, m: 3, day: 19, label: "..."},                       // historical fact (m/day optional)
-    {y: 2026, m: 11, label: "...", kind: "outlook", display: "Q4 2026"}  // forward-looking as of META.asOf
-  ],
-  src: [{t, d, u}]           // Source documents, rendered as a block at the bottom of the reg (not a subsection)
-}
-```
-Timeline sort key is computed as `y*10000 + (m||6)*100 + (day||0)`; `display` overrides date formatting for ranges/quarters.
-
-### glossary.js — `G` object
-```js
-{ "CET1": "Common Equity Tier 1 capital. The highest-quality...", ... }
-```
-Plain key-value: term → definition string.
-
----
-
-## Version Bump Checklist
-
-When updating the version number or as-of date, use the `version-bump` skill. `META` in `data/regulations.js` is the single source for the UI; the service worker cache version and file headers move with it. **Changing `META.asOf` is a content event** — it requires re-verifying every Outlook section and outlook timeline entry, not just editing the label.
-
----
-
-## Content Update Guidelines
-
-- **Follow `docs/content-style-guide.md`** — the timeless-writing rules (past-anchored dates, no live deadlines, anchored expectations only, single-ownership dedup) govern all content edits
-- Always verify regulatory content accuracy via web search before making edits; log verified facts in `docs/factcheck-*.md`
-- Forward-looking material lives ONLY in Outlook subsections and `kind:"outlook"` timeline entries, anchored to `META.asOf`
-- Glossary terms referenced in regulation content should have matching entries in `glossary.js`
-- Cross-references (`{{ref:regId}}`) must use valid `id` values from the `R` array
-
----
-
-## Deliverables
-
-- Deliverables are zip archives structured for direct Netlify deployment (matching the file structure above)
-- Jack reviews proposed action plans before approving implementation
-- Prefer concise, complete documentation that a developer could execute independently
-
----
-
-## Don'ts
-
-- **Don't suggest a database or backend** — the static Netlify architecture is intentional and working
-- **Don't duplicate data files at root** — they belong only in `data/`
-- **Don't use `\uXXXX` escapes in JSX text** — use real Unicode characters
-- **Don't use CSS `::after` for tooltip arrows** — the tooltip system uses inline `<span>` elements via `createPortal`
-- **Don't skip defensive guards** on subsection index navigation — always clamp and null-check
-- **Don't reintroduce freshness signals** — no "NEW"/"UPDATED"/"pending" badges, counters, or unanchored future tense; `META.asOf` is the only clock
-- **Don't key UI on subsection title strings** — use the `kind` field
+- Facts come only from official sources, linked on the page. Someone other than the writer opens the source again before publishing. The role is `.claude/agents/fact-checker.md`.
+- Never fill a gap from memory. Leave it out or say it is unconfirmed.
+- Each fact has one home, other pages link to it. Owners are listed in the style guide.
+- Keep old links working. The alias map is in `site/app.js`.
+- This repository is public. Never commit private summaries or anything from an employer. `_working/` is ignored by git for drafts.
+- No em-dash-heavy or promotional writing. Follow the style guide.

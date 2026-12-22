@@ -1,0 +1,187 @@
+{
+  "cap-adequacy": {
+    "checked": "2026-12-22",
+    "now": "The ratios, buffers and risk weights on this page are in force. Many risk weights and some definitions of capital change on January 1, 2028 under the [final capital rule](#/endgame). The Federal Reserve says [G-SIB surcharges](#/gsib) stay at 2026 levels through December 31, 2027.",
+    "next": [
+      {"date":"2028-01-01","text":"The final capital rule changes risk weights and ends the advanced approaches.","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"}
+    ]
+  },
+
+  "cra": {
+    "checked": "2026-12-22",
+    "now": "The OCC and FDIC [proposed amendments](https://www.federalregister.gov/d/2026-16454) in August 2026 that would define small banks as under $1 billion, intermediate banks as $1 billion to $10 billion and large banks as above $10 billion, while keeping the three large-bank tests and leaving assessment areas largely unchanged. Comments closed October 13, 2026. The Federal Reserve did not join, and its part of the July 2025 [proposal to rescind the 2023 rule](https://www.federalregister.gov/d/2025-13559) is not final.",
+    "next": [
+      {"date":"2027-01-31","when":"January 2027","text":"Expected: the 2027 asset-size thresholds, based on the timing of last year's notice.","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20251230a.htm"}
+    ]
+  },
+
+  "dodd-frank": {
+    "checked": "2026-12-22",
+    "now": "The Financial Stability Oversight Council's [final guidance](https://www.federalregister.gov/documents/2026/12/15/2026-25524/authority-to-require-supervision-and-regulation-of-certain-nonbank-financial-companies) on designating nonbank companies puts an activities-based approach first and restores a cost-benefit test, and it takes effect January 14, 2027. The [final capital rule](#/endgame) of December 10, 2026 changes how the section 171 floor is applied from January 1, 2028.",
+    "next": [
+      {"date":"2027-01-14","text":"The Financial Stability Oversight Council's guidance on nonbank designations takes effect.","url":"https://www.federalregister.gov/documents/2026/12/15/2026-25524/authority-to-require-supervision-and-regulation-of-certain-nonbank-financial-companies"},
+      {"date":"2028-01-01","text":"The final capital rule takes effect.","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"}
+    ]
+  },
+
+  "endgame": {
+    "checked": "2026-12-22",
+    "now": "The existing capital rule applies until January 1, 2028. The [final rule](https://www.federalreserve.gov/aboutthefed/boardmeetings/files/frn-risk-based-capital-20261210.pdf) was adopted on December 10, 2026 and takes effect on January 1, 2028. As of December 22, 2026 it had not appeared in the Federal Register.",
+    "next": [
+      {"date":"2028-01-01","text":"The final capital rule takes effect.","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"},
+      {"date":"2028-07-01","text":"The optional delay for the revised market risk and credit valuation adjustment rules ends.","url":"https://www.federalreserve.gov/aboutthefed/boardmeetings/files/frn-risk-based-capital-20261210.pdf"}
+    ]
+  },
+
+  "eslr": {
+    "checked": "2026-12-22",
+    "now": "The buffer in force since April 1, 2026 applies, and a search found no proposal to change it. The [final capital rule](#/endgame) keeps the 3% ratio and the buffer, with two changes to total leverage exposure from January 1, 2028. Credit loss allowances are subtracted, and commitments that are not unconditionally cancelable convert at 40%, instead of 20% or 50%.",
+    "next": [
+      {"date":"2028-01-01","text":"The final capital rule takes effect, changing how commitments and credit loss allowances count in total leverage exposure.","url":"https://www.federalreserve.gov/aboutthefed/boardmeetings/files/frn-risk-based-capital-20261210.pdf"}
+    ]
+  },
+
+  "genius-act": {
+    "checked": "2026-12-22",
+    "now": "Final: the [OCC](https://www.federalregister.gov/d/2026-21706) and [FDIC](https://www.federalregister.gov/d/2026-25361) issuer rules, both effective January 18, 2027, and Treasury's [interim final procedures](https://www.federalregister.gov/d/2026-19966) for state certifications, which are not being accepted until Treasury posts a notice. Proposed only, Federal Reserve: [issuer standards](https://www.federalregister.gov/d/2026-19860) and [applications](https://www.federalregister.gov/d/2026-19899), with comments closed November 30, 2026. Proposed only, National Credit Union Administration: [licensing](https://www.federalregister.gov/d/2026-02868) and [standards](https://www.federalregister.gov/d/2026-09915). Proposed only, Treasury: [state regime principles](https://www.federalregister.gov/d/2026-06489), [offer and sale rules](https://www.federalregister.gov/d/2026-16796), [anti-money laundering and sanctions programs](https://www.federalregister.gov/d/2026-06963) and [customer identification](https://www.federalregister.gov/d/2026-12460), alongside related [OCC](https://www.federalregister.gov/d/2026-12692) and [FDIC](https://www.federalregister.gov/d/2026-11342) compliance proposals. The OCC is [accepting applications and waiver requests](https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-115.html), and a waiver can last up to 12 months from January 18, 2027.",
+    "next": [
+      {"date":"2027-01-18","text":"The Act and the OCC and FDIC final rules take effect. An OCC applicant needs a substantially complete application pending by this date to request a waiver.","url":"https://www.federalregister.gov/d/2026-21706"},
+      {"date":"2028-01-18","text":"State regulators' initial certifications are due, one year after the Act takes effect.","url":"https://www.govinfo.gov/content/pkg/PLAW-119publ27/pdf/PLAW-119publ27.pdf"},
+      {"date":"2028-07-18","text":"Digital asset service providers may no longer offer or sell stablecoins from issuers that are not permitted.","url":"https://www.govinfo.gov/content/pkg/PLAW-119publ27/pdf/PLAW-119publ27.pdf"}
+    ]
+  },
+
+  "gsib": {
+    "checked": "2026-12-22",
+    "now": "The 2015 rule is in force. The Board says surcharges [stay at 2026 levels through December 31, 2027](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm), and it capped the two firms whose surcharges were due to rise. A [final rule adopted December 10, 2026](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm) revises the [calculation from January 1, 2028](#/gsib/what-changes-in-2028).",
+    "next": [
+      {"date":"2027-12-31","when":"before 2028","text":"The Board publishes the first GDP growth adjustment for Method 2 coefficients.","url":"https://www.federalreserve.gov/aboutthefed/boardmeetings/files/frn-gsib-20261210.pdf"},
+      {"date":"2027-12-31","text":"The caps on the 2027 surcharges of JPMorgan Chase and Bank of America end.","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm"},
+      {"date":"2028-01-01","text":"The final surcharge rule and revised FR Y-15 report take effect.","url":"https://www.federalreserve.gov/aboutthefed/boardmeetings/files/frn-gsib-20261210.pdf"}
+    ]
+  },
+
+  "ilst": {
+    "checked": "2026-12-22",
+    "now": "In force, with no amendment proposed as of December 22, 2026. The Federal Reserve's Vice Chair for Supervision [named these tests in a March 2026 speech on reforming the liquidity framework](https://www.federalreserve.gov/newsevents/speech/bowman20260303a.htm). The Basel Committee is consulting on its liquidity risk management principles, which are not a U.S. rule.",
+    "next": [
+      {"date":"2027-03-08","text":"Comments close on the Basel Committee's proposed changes to its principles for liquidity risk management.","url":"https://www.bis.org/publications/202611-consultation-liquidity-targeted-review-principles-sound-liquidity-risk-management-and-supervision.pdf"},
+      {"date":"2027-12-31","when":"during 2027","text":"Expected: progress on liquidity reform, according to the Treasury Secretary's letter in the Financial Stability Oversight Council's 2026 annual report. No proposal has been published.","url":"https://home.treasury.gov/system/files/261/FSOC2026AnnualReport.pdf"}
+    ]
+  },
+
+  "irrbb": {
+    "checked": "2026-12-22",
+    "now": "The standards and guidance are in force and no U.S. rule based on the Basel standard has been proposed. The December 10, 2026 [final capital rule](#/endgame) will require Category III and IV firms to include most unrealized gains and losses on available-for-sale securities in capital from 2028, or in steps from 2029 to full recognition in 2033 if they use the optional transition. The [revised CAMELS rating system](https://www.federalreserve.gov/newsevents/pressreleases/other20261204a.htm) keeps the market risk component.",
+    "next": [
+      {"date":"2027-02-09","text":"Comments close on the Basel Committee's proposed extra guidance on interest rate risk in the banking book.","url":"https://www.bis.org/publications/interest-rate-risk-banking-book-additional-pillar-2-guidance.pdf"},
+      {"date":"2027-02-15","text":"The revised CAMELS rating system applies to FDIC examinations that start on or after this date.","url":"https://www.federalregister.gov/documents/2026/12/15/2026-25434/uniform-financial-institutions-rating-system"},
+      {"date":"2028-01-01","text":"The final capital rule takes effect, including recognition of most accumulated other comprehensive income for Category III and IV firms.","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"}
+    ]
+  },
+
+  "lcr": {
+    "checked": "2026-12-22",
+    "now": "In force, with no amendment proposed as of December 22, 2026. The Federal Reserve's Vice Chair for Supervision [questioned how the ratio works in stress](https://www.federalreserve.gov/newsevents/speech/bowman20260303a.htm) in March 2026, and the Treasury Secretary [called for capped credit for discount window borrowing capacity](https://home.treasury.gov/news/press-releases/sb0412).",
+    "next": [
+      {"date":"2027-12-31","when":"during 2027","text":"Expected: progress on liquidity reform, according to the Treasury Secretary's letter in the Financial Stability Oversight Council's 2026 annual report. No proposal has been published.","url":"https://home.treasury.gov/system/files/261/FSOC2026AnnualReport.pdf"}
+    ]
+  },
+
+  "nsfr": {
+    "checked": "2026-12-22",
+    "now": "In force, with no amendment proposed as of December 22, 2026. The Federal Reserve's Vice Chair for Supervision [questioned in March 2026 whether the liquidity framework, including this ratio, delivers the promised resilience](https://www.federalreserve.gov/newsevents/speech/bowman20260303a.htm).",
+    "next": [
+      {"date":"2027-12-31","when":"during 2027","text":"Expected: progress on liquidity reform, according to the Treasury Secretary's letter in the Financial Stability Oversight Council's 2026 annual report. No proposal has been published.","url":"https://home.treasury.gov/system/files/261/FSOC2026AnnualReport.pdf"}
+    ]
+  },
+
+  "reg-w": {
+    "checked": "2026-12-22",
+    "now": "On December 22, 2026 the Federal Reserve [proposed](https://www.federalregister.gov/d/2026-25986) raising the issue-size cap in the exemption for buying unrated municipal securities from a securities affiliate from $25 million to $70 million, indexed every five years. Its September 2026 [stablecoin proposal](https://www.federalregister.gov/d/2026-19860) asks whether a member bank's stablecoin issuer subsidiary should be treated as an affiliate. The [final capital rule](#/endgame), effective in 2028, changes the definition of regulatory capital, which is the base for the 10% and 20% limits.",
+    "next": [
+      {"date":"2027-02-22","text":"Comments close on the proposed threshold updates.","url":"https://www.federalregister.gov/d/2026-25986"},
+      {"date":"2028-01-01","text":"The final capital rule takes effect, changing the regulatory capital base for the limits.","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"}
+    ]
+  },
+
+  "resolution": {
+    "checked": "2026-12-22",
+    "now": "The joint Federal Reserve and FDIC rule is unchanged since 2019, and the latest reviews found no shortcomings or deficiencies. The FDIC [proposed](https://www.federalregister.gov/documents/2026/06/30/2026-13191/resolution-submissions-required-for-covered-insured-depository-institutions) on June 30, 2026 to raise the threshold in its insured bank rule from $50 billion to $100 billion, move all filers to a three-year cycle, end interim supplements and cut content, and no final rule has been issued. The FDIC has [exempted](https://www.fdic.gov/news/press-releases/2026/fdic-board-approves-proposal-amend-resolution-submissions-covered-insured) all covered insured banks from filings due in October 2026 and in 2027.",
+    "next": [
+      {"date":"2027-07-01","text":"U.S. G-SIBs file their 2027 plans, which are full plans under the alternating cycle.","url":"https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20260522a1.pdf"},
+      {"date":"2027-12-31","when":"through 2027","text":"The FDIC filing exemption for covered insured banks ends.","url":"https://www.fdic.gov/news/press-releases/2026/fdic-board-approves-proposal-amend-resolution-submissions-covered-insured"},
+      {"date":"2028-07-01","text":"Category II and III firms file targeted plans, and triennial reduced filers file reduced plans.","url":"https://www.ecfr.gov/current/title-12/part-243"}
+    ]
+  },
+
+  "scb": {
+    "checked": "2026-12-22",
+    "now": "The amended SCB rule has been [in effect since December 1, 2026](https://www.federalregister.gov/documents/2026/10/02/2026-20246/modifications-to-the-capital-plan-rule-and-stress-capital-buffer-requirement). Existing SCBs stay in place until new SCBs take effect on January 1, 2028, with only a dividend update for Category IV firms that do not opt in to the 2027 test. On the same date the [final capital rule](#/endgame) applies the SCB to ratios under the expanded risk-based approach for firms that use it.",
+    "next": [
+      {"date":"2027-04-30","text":"2027 capital plans are due.","url":"https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20260930a5.pdf"},
+      {"date":"2027-06-30","when":"by June 30, 2027","text":"The Board gives firms notice of their SCBs set in 2027.","url":"https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20260930a5.pdf"},
+      {"date":"2027-09-30","when":"by September 30, 2027","text":"The Board sends final SCBs.","url":"https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20260930a5.pdf"},
+      {"date":"2028-01-01","text":"SCBs set in 2027 take effect, along with the final capital rule.","url":"https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20260930a5.pdf"},
+      {"date":"2029-01-01","text":"The first SCBs based on two-year averages take effect.","url":"https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20260930a5.pdf"}
+    ]
+  },
+
+  "sccl": {
+    "checked": "2026-12-22",
+    "now": "The limits are in force and no proposal to change them is open. From January 1, 2028 the [final capital rule](#/endgame) ends the use of internal models to measure exposures under these limits, with no extra transition period.",
+    "next": [
+      {"date":"2028-01-01","text":"Internal models can no longer be used to measure exposures under the limits.","url":"https://www.federalreserve.gov/aboutthefed/boardmeetings/files/frn-risk-based-capital-20261210.pdf"}
+    ]
+  },
+
+  "sr1519": {
+    "checked": "2026-12-22",
+    "now": "Both letters stand as revised on January 15, 2021. No proposal to change or withdraw them was found. The [final capital rule](#/endgame) removes the advanced approaches on January 1, 2028 and leaves the capital plan requirement in place.",
+    "next": [
+      {"date":"2027-04-30","text":"2027 capital plans are due.","url":"https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20260930a5.pdf"},
+      {"date":"2028-01-01","text":"The final capital rule takes effect and the advanced approaches end.","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"}
+    ]
+  },
+
+  "stress-testing": {
+    "checked": "2026-12-22",
+    "now": "The [final transparency rule](https://www.federalregister.gov/documents/2026/10/02/2026-20247/enhanced-transparency-and-public-accountability-of-the-supervisory-stress-test-models-and-scenarios) governs the 2027 test. Two proposals are open: a [revised noninterest income model](https://www.federalregister.gov/documents/2026/10/02/2026-20245/request-for-comment-on-model-changes-for-the-boards-2027-supervisory-stress-test), with comments closed December 1, 2026, and a [threshold update](https://www.federalregister.gov/documents/2026/12/22/2026-25986/updates-to-regulatory-thresholds) that would raise the $50 billion trading threshold to $70 billion. The [final capital rule](#/endgame) changes the capital ratios used in the test from January 1, 2028.",
+    "next": [
+      {"date":"2027-01-10","when":"by January 10, 2027","text":"The Board proposes scenarios for the 2027 test.","url":"https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20260930a5.pdf"},
+      {"date":"2027-02-22","text":"Comments close on the proposed threshold update.","url":"https://www.federalregister.gov/documents/2026/12/22/2026-25986/updates-to-regulatory-thresholds"},
+      {"date":"2027-02-28","when":"by February 28, 2027","text":"The Board publishes final 2027 scenarios.","url":"https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20260930a5.pdf"},
+      {"date":"2027-04-30","text":"Company-run stress tests are due from Category I and II firms. Category III firms are next due in 2028.","url":"https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20260930a5.pdf"},
+      {"date":"2027-05-15","when":"by May 15, 2027","text":"The Board publishes 2027 model documentation and announces any noninterest income model change.","url":"https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20260930a5.pdf"},
+      {"date":"2027-06-30","when":"by June 30, 2027","text":"The Board publishes 2027 results.","url":"https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20260930a5.pdf"},
+      {"date":"2027-08-31","when":"by August 31, 2027","text":"The Board proposes any material model changes for the 2028 test.","url":"https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20260930a5.pdf"},
+      {"date":"2028-01-01","text":"The final capital rule takes effect.","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"}
+    ]
+  },
+
+  "tailoring": {
+    "checked": "2026-12-22",
+    "now": "The category definitions in force date from 2019. On December 17, 2026 the Federal Reserve Board [proposed](https://www.govinfo.gov/content/pkg/FR-2026-12-22/pdf/2026-25986.pdf) to raise more than 20 fixed-dollar thresholds in its rules and index them every five years, but the proposal does not change the Category I to IV thresholds. The [final capital rule](#/endgame) of December 10, 2026 takes effect January 1, 2028, ends the advanced approaches, and requires Category III and IV firms to reflect most AOCI in capital, with a five-year transition. A [second final rule](https://www.federalreserve.gov/aboutthefed/boardmeetings/files/frn-gsib-20261210.pdf) of the same date adds derivatives to the cross-jurisdictional activity measure from January 1, 2028. The $75 billion trigger stays. The Board estimates the measure rises about 3% on average for Category II to IV firms, with no category change for any domestic firm or U.S. intermediate holding company.",
+    "next": [
+      {"date":"2027-02-22","text":"Comments close on the Federal Reserve thresholds proposal, Docket R-1912.","url":"https://www.govinfo.gov/content/pkg/FR-2026-12-22/pdf/2026-25986.pdf"},
+      {"date":"2028-01-01","text":"The final capital rule takes effect.","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"},
+      {"date":"2028-01-01","text":"Derivatives count toward the cross-jurisdictional activity measure used to set categories.","url":"https://www.federalreserve.gov/aboutthefed/boardmeetings/files/frn-gsib-20261210.pdf"}
+    ]
+  },
+
+  "tlac": {
+    "checked": "2026-12-22",
+    "now": "In force. The Board says GSIB surcharges, which feed the long-term debt requirement, [stay at 2026 levels through December 31, 2027](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm). The December 10, 2026 final [capital](#/endgame) and [GSIB surcharge](#/gsib) rules change the risk-weighted assets and surcharges these requirements use from 2028, and the Board estimates they [lower aggregate TLAC requirements by about 3.1%, all from the capital rule, and long-term debt requirements by about 2.9%](https://www.federalreserve.gov/aboutthefed/boardmeetings/files/frn-gsib-20261210.pdf). A 2023 proposal to extend long-term debt requirements to banks with $100 billion or more was never finalized, and the Board's regulatory agenda [lists it as withdrawn or inactive](https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=7100-AG66).",
+    "next": [
+      {"date":"2028-01-01","text":"The final capital and GSIB surcharge rules take effect.","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"}
+    ]
+  },
+
+  "volcker": {
+    "checked": "2026-12-22",
+    "now": "The rule stands as last amended in 2020, and a Federal Register search on December 22, 2026 found no proposal to change it. The [final capital rules](#/endgame) of December 10, 2026 take effect in 2028 and revise the market risk framework, which one of the rule's trading account tests refers to.",
+    "next": [
+      {"date":"2028-01-01","text":"The final capital rule, including the revised market risk framework, takes effect.","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"}
+    ]
+  }
+}

@@ -1,40 +1,52 @@
-# MyRegApp Content Style Guide — Writing for a Static Reference
+# Content style guide
 
-MyRegApp is a point-in-time reference, not a news site. Every sentence must remain **true indefinitely** without maintenance. These rules govern all content in `data/regulations.js`, `data/glossary.js`, `data/basel3explorer.js`, and any prose in `index.html`.
+## Writing
+- Plain words for a busy treasury reader. Answer first, numbers first. Define each acronym the first time a page uses it. No semicolons, few em dashes.
+- Say each thing once. About 300 to 600 words of prose a page. Tables, worked examples, History and Sources do not count.
+- Pages state the rule in force, in the present tense. Anything proposed, upcoming or adopted but not yet effective goes in `site/status.json`. Exception: `endgame` and `gsib` have a "What changes in 2028" section because they own those final rules.
+- Give dates, not "recently" or "currently". Tables of firm figures carry their publication date in the caption.
+- No commentary on individual banks beyond published regulatory figures.
+- Official sources only: the agencies, the Federal Register, the eCFR, Congress, the Basel Committee. If a fact cannot be confirmed, leave it out or say so.
 
-## The rules
+## One owner per fact
+| Topic | Page |
+|---|---|
+| Categories I to IV, thresholds | tailoring |
+| Minimum ratios, buffers, payout limits | cap-adequacy |
+| Final capital rule of December 10, 2026 | endgame, and the guide for risk weights |
+| G-SIB scores and surcharges | gsib |
+| Stress capital buffer, firm by firm | scb |
+| Stress tests and scenarios | stress-testing |
 
-1. **One clock.** The site has exactly one as-of anchor: `META.asOf` in `data/regulations.js`. No other freshness signals — no "currently", no per-section "updated" notes, no live-countdown language, no NEW/UPDATED tags.
+## Page file: `site/pages/<id>.md`
+```
+---
+title: Liquidity Coverage Ratio
+short: LCR
+category: Liquidity
+summary: One plain sentence.
+cfr: 12 CFR 249; 12 CFR 50
+watch: liquidity coverage ratio; LCR
+---
+## In short
+```
+Sections, in this order, only as needed: In short, Who it applies to, Requirements, How it is calculated, Key concepts, What changes in 2028, History, Sources. In short, Who it applies to, Requirements, History and Sources are always there.
 
-2. **Past-anchored events.** Every event is stated with its date, in past tense: "In March 2026, the agencies proposed…", "Effective April 1, 2026, the eSLR buffer equals…". Never "recently", "just", "newly", "the new rule".
+- `cfr` makes the eCFR links and tells the watcher which parts to follow. `watch` holds phrases the watcher looks for in press releases and the Federal Register.
+- Markdown allowed: paragraphs, `- ` and `1. ` lists, `### ` subheads, `**bold**`, links, tables with a header row. A bold line right above a table is its caption. Link pages as `[LCR](#/lcr)` or `[text](#/lcr/requirements)`.
+- History lines: `- 2014-09-03: What happened.` A month or a year alone is fine.
 
-3. **No live deadlines.** Never "comments are due June 18" or "agencies must adopt rules by July 18, 2026". Instead: "The comment period closed June 18, 2026" or "The statute set a July 18, 2026 rulemaking deadline; the OCC and Treasury issued proposals in mid-2026."
+## Moving content: `site/status.json`
+```
+"lcr": {
+  "checked": "2026-12-22",
+  "now": "One to three sentences on where the rule stands.",
+  "next": [
+    {"date": "2028-01-01", "text": "What happens.", "url": "https://..."}
+  ]
+}
+```
+`date` is the last day the entry can still be true. After it, the check and the weekly job report the page. Add `"when": "early 2027"` for a looser label. Change `checked` only after comparing the page with its sources.
 
-4. **Anchored expectations only.** "Expected", "pending", "anticipated", "under review" may appear *only* (a) inside an Outlook subsection or a `kind:"outlook"` timeline entry, and (b) anchored to a date: "As of July 2026, finalization was expected in Q4 2026." Bare future tense about regulators' actions is banned.
-
-5. **Snapshot tables carry their date.** Any table of firm-specific or indexed figures (G-SIB surcharges, CRA asset thresholds, SCB ranges) gets its as-of date in the title or footnote: "G-SIB Method 2 surcharges (as of the October 2025 determination)".
-
-6. **Requirements = rule in force as of `META.asOf`.** The Requirements subsection states the rule in force, naming its effective date once ("in effect since April 1, 2026") — never framed as new vs. old. Prior-rule comparisons live in Key Concepts or Outlook history only where genuinely instructive.
-
-7. **Cross-reg single ownership.** Each shared concept has one owning regulation:
-   - Tailoring / Category I–IV → `tailoring`
-   - G-SIB scoring and surcharges → `gsib`
-   - SCB mechanics → `scb`
-   - Endgame reproposal detail → `endgame`
-   - DFAST/CCAR mechanics → `stress-testing`
-
-   Other regulations get at most one sentence plus `{{ref:owner}}`. The $100B/$250B thresholds may be *stated* wherever they define scope, but *explained* only in tailoring.
-
-8. **Key Points are a skim layer.** `kp` bullets intentionally restate the adjacent paragraphs — never trim them for that redundancy. Dedup rules apply across sections and across regulations only.
-
-9. **`sum` is an abstract, not a copy.** `reg.sum` must not near-duplicate Overview `c[0]`. Write it as a one-sentence "what this is and why it matters".
-
-10. **Timeline entries are labels, not narratives.** ≤ ~90 characters, facts only; the Outlook paragraphs carry the analysis.
-
-11. **Link, don't embed, volatile figures.** No bank-specific dollar estimates that drift; formula-level detail links to the Federal Register source in `reg.src` rather than being embedded.
-
-12. **Banned-word lint.** Mechanically check for `currently|recently|now |soon|upcoming|not yet|awaiting|is expected|will be finalized|remains pending|to date|as of this writing`. Each hit must either sit in an Outlook context with a date anchor in the same sentence/paragraph, or be rewritten. Human-adjudicated — the grep finds candidates, judgment decides.
-
-## When updating `META.asOf`
-
-Changing the as-of date is a content event, not a label edit: it requires re-verifying every Outlook subsection and every `kind:"outlook"` timeline entry against primary sources, then updating them to the new anchor. See `.claude/skills/version-bump/SKILL.md`.
+## Glossary: `site/glossary.md`
+`**CET1**: Definition in one or two sentences.` One term per line, alphabetical, a blank line between.

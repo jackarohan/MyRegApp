@@ -1,0 +1,17 @@
+[build]
+  publish = "site"
+  # The check stops a broken edit from going live. Date checks run weekly instead, so an old date never blocks a deploy.
+  command = "node scripts/check.mjs --no-dates"
+  # Exit 0 skips the deploy. Skip only when there is an earlier build to compare with and nothing published has changed.
+  ignore = "test \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- site netlify.toml scripts/check.mjs"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# The site loads nothing from other hosts and has no inline scripts, so these need no upkeep.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
