@@ -99,8 +99,8 @@ main .in-short { margin-top: 24px; background: var(--panel); border-color: var(-
 .anchor { float: right; margin: -10px 0; padding: 10px 0 10px 12px; font-size: .875rem; line-height: 1.5625rem; color: var(--muted); font-weight: 400; text-decoration: none; }
 .anchor:hover, .anchor:focus-visible { color: var(--accent); }
 /* The amber edge shows only while columns are hidden to the right. */
-.table { overflow-x: auto; margin: 0 0 24px; background: linear-gradient(var(--bg), var(--bg)) right / 20px 100% no-repeat local,
-  linear-gradient(to left, var(--accent) 2px, var(--tint-line) 2px, transparent) right / 20px 100% no-repeat scroll; }
+.table { overflow-x: auto; margin: 0 0 24px; background: linear-gradient(var(--bg), var(--bg)) right / 2px 100% no-repeat local,
+  linear-gradient(var(--accent), var(--accent)) right / 2px 100% no-repeat scroll; }
 table { border-collapse: collapse; width: 100%; font-size: .9rem; line-height: 1.45; }
 caption { text-align: left; color: var(--text); font-weight: 600; padding-bottom: 8px; }
 th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); min-width: 84px; overflow-wrap: normal; }
@@ -152,7 +152,7 @@ dl > :target { background: var(--tint); }
   .wide .long { min-width: 220px; max-width: 220px; }
   .wide :is(th, td):first-child { position: sticky; left: 0; z-index: 1; width: 108px; max-width: none; background: var(--bg); } /* a longer word widens it */
 }
-@media screen and (max-width: 360px) { .top nav a { padding: 0 6px; font-size: .9375rem; } }
+@media screen and (max-width: 360px) { .top nav { gap: 0; } .top nav a { padding: 0 6px; font-size: .9375rem; } }
 @media (max-width: 760px), (pointer: coarse) { :root { --target: 44px; } }
 
 @media print {

@@ -68,10 +68,10 @@ Some foreign firms differ from the table. U.S. IHCs of foreign G-SIBs have their
 A firm determines its category at least quarterly. Each measure is an average of the four most recent calendar quarters. Moving up depends on that average. Leaving a category because a measure has fallen takes four quarters in a row below the threshold.
 
 ### The indicators
-- **Cross-jurisdictional activity** is the amount reported on form FR Y-15. It is the only indicator that leads to Category II.
-- **Weighted short-term wholesale funding** can lead to Category III and also sets the liquidity percentage.
+- **Cross-jurisdictional activity** is the sum of cross-border claims and liabilities, as reported on form FR Y-15. It is the only indicator that leads to Category II.
+- **Weighted short-term wholesale funding** is mainly secured and unsecured wholesale funding due within one year, plus retail brokered deposits. Operational deposits are left out. Each type is weighted from 0% to 100%, with more weight for shorter terms and less stable sources ([12 CFR 217.406](https://www.ecfr.gov/current/title-12/part-217/section-217.406)). It can lead to Category III and also sets the liquidity percentage.
 - **Nonbank assets** are reported by holding companies on form FR Y-9LP.
-- **Off-balance sheet exposure** can lead to Category III.
+- **Off-balance sheet exposure** is total exposure on form FR Y-15 minus total assets. It can lead to Category III.
 
 ### Legal basis
 Section 165 of the [Dodd-Frank Act](#/dodd-frank) requires enhanced standards at $250 billion and lets the Board apply them from $100 billion if it makes the required findings. The 2018 Economic Growth, Regulatory Relief, and Consumer Protection Act raised the statutory threshold from $50 billion. The $700 billion and $75 billion tests are the Board's own and appear only in regulation.
@@ -91,4 +91,3 @@ Section 165 of the [Dodd-Frank Act](#/dodd-frank) requires enhanced standards at
 - [Federal Reserve press release on the tailoring rules (October 10, 2019)](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20191010a.htm)
 - [Public Law 115-174, section 401 (May 24, 2018)](https://www.govinfo.gov/content/pkg/PLAW-115publ174/html/PLAW-115publ174.htm)
 - [Final rule on G-SIB surcharges and form FR Y-15 (December 10, 2026)](https://www.federalreserve.gov/aboutthefed/boardmeetings/files/frn-gsib-20261210.pdf)
-- [91 FR 84974, Updates to Regulatory Thresholds, proposed rule (December 22, 2026)](https://www.govinfo.gov/content/pkg/FR-2026-12-22/pdf/2026-25986.pdf)

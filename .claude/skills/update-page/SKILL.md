@@ -9,6 +9,7 @@ Goal: one confirmed change, live on myreg.app, usually touching only `site/pages
 3. **Edit.**
    - Proposed, or final but not yet effective: change only `now` and `next` in `site/status.json`. The link there is enough, the page's Sources need no line.
    - In effect: rewrite the page as if the rule had always read this way, add one History line and the source, and remove the matching `next` entry.
+   - Yearly figure (such as CRA thresholds): replace the numbers, the year and dates around them, and the source links. Move the `next` entry to the following year. No History line.
    - Yearly recheck: compare the whole page with its sources.
    - Search `site/`, including `.js` files, for the old number or date and fix other mentions: pages, glossary, guide. Set `checked` to today for pages actually compared.
 4. **Check by someone else.** Give the diff to the `fact-checker` agent. Fix what it finds and send it back until it passes. After three failures, stop and tell the owner what is unresolved.

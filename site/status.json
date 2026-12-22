@@ -95,7 +95,7 @@
 
   "reg-w": {
     "checked": "2026-12-22",
-    "now": "On December 17, 2026 the Federal Reserve [proposed](https://www.federalregister.gov/d/2026-25986) raising the issue-size cap in the exemption for buying unrated municipal securities from a securities affiliate from $25 million to $70 million, indexed every five years, with the comment deadline on the [tailoring page](#/tailoring/status). Its September 2026 [stablecoin proposal](https://www.federalregister.gov/d/2026-19860) asks whether a member bank's stablecoin issuer subsidiary should be treated as an affiliate. The [final capital rule](#/endgame), effective in 2028, changes the definition of regulatory capital, which is the base for the 10% and 20% limits.",
+    "now": "On December 17, 2026 the Federal Reserve [proposed](https://www.federalregister.gov/d/2026-25986) raising the issue-size cap in the exemption for buying unrated municipal securities from a securities affiliate from $25 million to $70 million, indexed every five years, with a comment deadline of February 22, 2027. Its September 2026 [stablecoin proposal](https://www.federalregister.gov/d/2026-19860) asks whether a member bank's stablecoin issuer subsidiary should be treated as an affiliate. The [final capital rule](#/endgame), effective in 2028, changes the definition of regulatory capital, which is the base for the 10% and 20% limits.",
     "next": [
       {"date":"2028-01-01","text":"The final capital rule takes effect, changing the regulatory capital base for the limits.","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"}
     ]
@@ -131,7 +131,7 @@
 
   "sr1519": {
     "checked": "2026-12-22",
-    "now": "Both letters stand as revised on January 15, 2021. No proposal to change or withdraw them was found. The [final capital rule](#/endgame) removes the advanced approaches on January 1, 2028 and leaves the capital plan requirement in place.",
+    "now": "Both letters stand as revised on January 15, 2021. No proposal to change or withdraw them was open as of December 22, 2026. The [final capital rule](#/endgame) removes the advanced approaches on January 1, 2028 and leaves the capital plan requirement in place.",
     "next": [
       {"date":"2028-01-01","text":"The final capital rule takes effect and the advanced approaches end.","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"}
     ]
@@ -139,7 +139,7 @@
 
   "stress-testing": {
     "checked": "2026-12-22",
-    "now": "The [final transparency rule](https://www.federalregister.gov/documents/2026/10/02/2026-20247/enhanced-transparency-and-public-accountability-of-the-supervisory-stress-test-models-and-scenarios) governs the 2027 test. Two proposals are not yet final: a [revised noninterest income model](https://www.federalregister.gov/documents/2026/10/02/2026-20245/request-for-comment-on-model-changes-for-the-boards-2027-supervisory-stress-test), with comments closed December 1, 2026, and a [threshold update](https://www.federalregister.gov/documents/2026/12/22/2026-25986/updates-to-regulatory-thresholds) that would raise the $50 billion trading threshold to $70 billion, with the comment deadline on the [tailoring page](#/tailoring/status). The [final capital rule](#/endgame) changes the capital ratios used in the test from January 1, 2028.",
+    "now": "The [final transparency rule](https://www.federalregister.gov/documents/2026/10/02/2026-20247/enhanced-transparency-and-public-accountability-of-the-supervisory-stress-test-models-and-scenarios) governs the 2027 test. Two proposals are not yet final: a [revised noninterest income model](https://www.federalregister.gov/documents/2026/10/02/2026-20245/request-for-comment-on-model-changes-for-the-boards-2027-supervisory-stress-test), with comments closed December 1, 2026, and a [threshold update](https://www.federalregister.gov/documents/2026/12/22/2026-25986/updates-to-regulatory-thresholds) that would raise the $50 billion trading threshold to $70 billion, with a comment deadline of February 22, 2027. The [final capital rule](#/endgame) changes the capital ratios used in the test from January 1, 2028.",
     "next": [
       {"date":"2027-05-15","when":"by May 15, 2027","text":"The Board publishes 2027 model documentation and announces any noninterest income model change.","url":"https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20260930a5.pdf"},
       {"date":"2027-06-30","when":"by June 30, 2027","text":"The Board publishes 2027 results.","url":"https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20260930a5.pdf"},
@@ -167,7 +167,7 @@
 
   "volcker": {
     "checked": "2026-12-22",
-    "now": "The rule stands as last amended in 2020, and a Federal Register search on December 22, 2026 found no proposal to change it. The [final capital rules](#/endgame) of December 10, 2026 take effect in 2028 and revise the market risk framework, which one of the rule's trading account tests refers to.",
+    "now": "The rule stands as last amended in 2020, and no proposal to change it was open as of December 22, 2026. The [final capital rules](#/endgame) of December 10, 2026 take effect in 2028 and revise the market risk framework, which one of the rule's trading account tests refers to.",
     "next": [
       {"date":"2028-01-01","text":"The final capital rule, including the revised market risk framework, takes effect.","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"}
     ]

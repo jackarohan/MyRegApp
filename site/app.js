@@ -111,10 +111,8 @@ function pageView(id) {
       <p>Check your connection and reload, or go to <a href="#/">all regulations</a>.</p>` };
   }
   const { title, short, category, summary, cfr } = page.meta;
-  const heading = (key, name) =>
-    `<h2>${esc(name)} <a class="anchor" href="#/${id}/sections">Sections</a></h2>`;
-  const section = s => `<section id="/${id}/${s.slug}" class="${s.slug}">
-    ${heading(s.slug, s.name)}${s.slug === 'history' ? historyList(page) : blocks(s.lines)}</section>`;
+  const section = (s, i) => `<section id="/${id}/${s.slug}" class="${s.slug}">
+    <h2>${esc(s.name)}${i ? ` <a class="anchor" href="#/${id}/sections">Sections</a>` : ''}</h2>${s.slug === 'history' ? historyList(page) : blocks(s.lines)}</section>`;
   const inShort = page.sections.filter(s => s.slug === 'in-short');
   const others = page.sections.filter(s => s.slug !== 'in-short');
   const rules = parseCfr(cfr).map(r => r.url ? external(r.url, esc(r.text)) : esc(r.text));
@@ -129,7 +127,7 @@ function pageView(id) {
       ${statusLink(id)}
       ${rules.length ? `<p class="cfr">Regulation text: ${rules.join(' · ')}</p>` : ''}
       ${inShort.map(section).join('')}
-      <section id="/${id}/status" class="status">${statusBlock(id, heading)}</section>
+      <section id="/${id}/status" class="status">${statusBlock(id)}</section>
       <nav id="/${id}/sections" class="chips" aria-label="Sections">
         ${others.map(s => `<a href="#/${id}/${s.slug}">${esc(s.name)}</a>`).join('')}</nav>
       ${others.map(section).join('')}
@@ -149,11 +147,11 @@ function statusLink(id) {
     checked ? ` Checked ${esc(showDate(checked))}` : ''}</a></p>`;
 }
 
-function statusBlock(id, heading) {
+function statusBlock(id) {
   const { checked, now } = status?.[id] || {};
-  if (!now) return `${heading('status', 'Where it stands')}<p>The status of this rule could not be loaded.</p>`;
+  if (!now) return `<h2>Where it stands</h2><p>The status of this rule could not be loaded.</p>`;
   const next = nextOf(id).toSorted((a, b) => a.date < b.date ? -1 : 1);
-  return `${heading('status', 'Where it stands')}<p>${inline(now)}</p>
+  return `<h2>Where it stands</h2><p>${inline(now)}</p>
     <h3>What is next</h3>
     ${next.length ? `<ul class="dates">${next.map(n => dateRow(n)).join('')}</ul>` : '<p>No dated step is known.</p>'}
     ${checked ? `<p class="checked">Last checked ${esc(showDate(checked, 'long'))}</p>` : ''}`;
@@ -263,6 +261,8 @@ function searchTerm({ term, def }, words, query) {
 /* Finds guide items by title, by "also" (the other names bankers use) and, ranked last, by description. */
 function searchGuide(entry, words, query) {
   const names = `${entry.title} ${entry.also ?? ''}`;
+  const topic = patterns(query.replace(/risk[\s-]weights?\b/i, ''));  // so "credit card risk weight" finds Credit cards
+  if (topic.length) words = topic;
   if (!hasAll(`${names} ${entry.text}`, words)) return null;
   return { ...entry, score: sameName(entry.title, query) ? 800 : hasAll(names, words) ? 300 : 0 };
 }

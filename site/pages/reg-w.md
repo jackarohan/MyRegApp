@@ -100,6 +100,5 @@ A committed credit line counts at its full amount, not the amount drawn. A purch
 - [Section 23A of the Federal Reserve Act](https://www.federalreserve.gov/aboutthefed/section23a.htm)
 - [Section 23B of the Federal Reserve Act](https://www.federalreserve.gov/aboutthefed/section23b.htm)
 - [Public Law 111-203, Dodd-Frank Act, sections 608 and 609](https://www.govinfo.gov/content/pkg/PLAW-111publ203/html/PLAW-111publ203.htm)
-- [91 FR 84974, proposed threshold updates (December 22, 2026)](https://www.federalregister.gov/d/2026-25986)
 - [67 FR 76560, Regulation W final rule (December 12, 2002)](https://www.federalregister.gov/d/02-30634)
 - [SR 03-2, adoption of Regulation W (January 9, 2003)](https://www.federalreserve.gov/boarddocs/SRLETTERS/2003/sr0302.htm)

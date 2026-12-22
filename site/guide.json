@@ -184,6 +184,7 @@
     {
      "id": "commercial-real-estate",
      "title": "Commercial real estate",
+     "also": "CRE loans",
      "about": "Loans to companies secured by finished commercial property, including apartment buildings that do not meet the special multifamily conditions.",
      "choices": [
       {
@@ -517,6 +518,7 @@
     {
      "id": "undrawn-commitments",
      "title": "Undrawn commitments",
+     "also": "unused lines of credit",
      "unit": "conversion factor",
      "about": "The unused part of a loan or credit line the bank is legally bound to provide. The percentage is a credit conversion factor (CCF), not a risk weight. It turns the undrawn amount into an exposure, which then takes the borrower's risk weight.",
      "choices": [
@@ -556,6 +558,7 @@
     {
      "id": "unused-card-limits",
      "title": "Unused card limits",
+     "also": "unused credit card lines",
      "unit": "conversion factor",
      "about": "The unused part of a credit card limit, and charge cards with no set limit, where the bank can cancel at any time. The percentage is a credit conversion factor (CCF), not a risk weight. It turns the undrawn amount into an exposure, which then takes the borrower's risk weight.",
      "choices": [
@@ -810,6 +813,7 @@
     {
      "id": "us-states-and-cities",
      "title": "U.S. states and cities",
+     "also": "municipal bonds, munis",
      "about": "Loans to and bonds of U.S. states, cities, counties and other public bodies below the national level. The rule calls them public sector entities (PSEs).",
      "choices": [
       {
@@ -1887,6 +1891,7 @@
     {
      "id": "mortgage-servicing",
      "title": "Mortgage servicing assets",
+     "also": "mortgage servicing rights, MSAs, MSRs",
      "about": "The right to collect payments on mortgages that others own, in return for a fee.",
      "choices": [
       {
