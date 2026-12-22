@@ -13,7 +13,7 @@ A free, searchable reference to U.S. bank capital and liquidity rules at myreg.a
 | `site/guide.json` | Every number in the final rule guide, with rule section and PDF page |
 | `site/format.js` | Page list and Markdown parser, shared by the app and the check |
 | `site/app.js`, `guide.js`, `sec-sa.js`, `style.css`, `sw.js` | The app, the guide, the securitization formula, styles, offline support |
-| `scripts/check.mjs` | The check. Run `node scripts/check.mjs` before every push |
+| `scripts/check.mjs` | The check. Run `node scripts/check.mjs --no-dates` before every push |
 | `scripts/guide-test.mjs` | Tests for the guide's numbers and formula |
 | `scripts/watch.mjs` | The weekly rule watcher, run by `.github/workflows/watch.yml` |
 | `docs/content-style-guide.md` | How to write pages, and the file formats |
@@ -27,7 +27,7 @@ A free, searchable reference to U.S. bank capital and liquidity rules at myreg.a
 
 ## What watches the site
 
-Every Monday the watcher compares each page's `cfr` and `watch` lines with agency press releases, the Federal Register and the eCFR. It opens one GitHub issue per real change, labeled `rule-watch`, naming the page. It also reports dates in `site/status.json` that have passed and pages not checked in 12 months. A source that fails gets its own issue. No issue means nothing changed.
+Every Monday the watcher compares each page's `cfr` and `watch` lines with agency press releases, the Federal Register and the eCFR. It opens one GitHub issue per real change, labeled `rule-watch`, naming the page. It also reports dates in `site/status.json` that have passed and pages not checked in 13 months. A source that fails gets its own issue. No issue means nothing changed.
 
 ## Rules for edits
 

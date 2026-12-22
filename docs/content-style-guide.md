@@ -46,7 +46,7 @@ Sections, in this order, only as needed: In short, Who it applies to, Requiremen
   ]
 }
 ```
-`date` is the last day the entry can still be true. After it, the check and the weekly job report the page. Add `"when": "early 2027"` for a looser label. Change `checked` only after comparing the page with its sources.
+`date` is the last day the entry can still be true. After it, the check and the weekly job report the page. Add `"when": "early 2027"` for a looser label. Leave out dates from a yearly calendar the page already shows, and dates another page already carries. Change `checked` only after comparing the page with its sources.
 
 ## Glossary: `site/glossary.md`
 `**CET1**: Definition in one or two sentences.` One term per line, alphabetical, a blank line between.

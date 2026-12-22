@@ -8,7 +8,7 @@ watch: liquidity coverage ratio; LCR; high-quality liquid assets; liquidity risk
 ---
 ## In short
 - The Liquidity Coverage Ratio (LCR) is high-quality liquid assets (HQLA) divided by total net cash outflows over 30 days. The minimum is 100%.
-- The outflow side is scaled by category: 100% for global systemically important banks (GSIBs) and Category II, 100% or 85% for Category III, 70% for covered Category IV firms.
+- The outflow side is scaled by category: 100% for global systemically important banks (G-SIBs) and Category II, 100% or 85% for Category III, 70% for covered Category IV firms.
 - Category IV firms are covered only if they have $50 billion or more in weighted short-term wholesale funding.
 - Most covered firms calculate the ratio every business day. Category IV firms calculate it on the last business day of the month.
 - Inflows can offset at most 75% of outflows.
@@ -18,7 +18,7 @@ Categories are explained on the [tailoring page](#/tailoring). Wholesale funding
 
 | Firm | Share of net outflows to cover | Calculated |
 |---|---|---|
-| GSIB, and its bank subsidiaries with $10 billion or more in assets | 100% | Each business day |
+| G-SIB, and its bank subsidiaries with $10 billion or more in assets | 100% | Each business day |
 | Category II | 100% | Each business day |
 | Category III, weighted short-term wholesale funding of $75 billion or more | 100% | Each business day |
 | Category III, below $75 billion | 85% | Each business day |

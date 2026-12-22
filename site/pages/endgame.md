@@ -11,7 +11,7 @@ watch: expanded risk-based approach; credit valuation adjustment risk; regulator
 - The Federal Reserve, OCC and FDIC finalized the rule on December 10, 2026.
 - Category I and II firms move from two sets of risk-based ratios to one, under the expanded risk-based approach (ERBA).
 - Other banks keep the standardized approach with lower risk weights: 95% for corporate loans and 90% for most consumer loans, both 100% under the existing rule.
-- Category III and IV firms must include most accumulated other comprehensive income (AOCI) in capital, phased in through 2032.
+- Category III and IV firms must include most accumulated other comprehensive income (AOCI) in capital. Firms that had opted out can use a phase-in: none counts in 2028, 20% in 2029, rising to all of it from 2033.
 - Estimated change in common equity tier 1 (CET1) requirements, with the G-SIB surcharge and stress test changes: down 4.1% for Category I and II, 5.2% for Category III and IV, and 7.9% for smaller banks.
 
 ## Who it applies to

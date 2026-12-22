@@ -96,14 +96,17 @@ main .in-short { margin-top: 24px; background: var(--panel); border-color: var(-
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .chips a { padding: 0 12px; border: 1px solid var(--control); border-radius: 8px; color: var(--text2); text-decoration: none; }
 .chips a:hover { border-color: var(--accent); color: var(--accent); }
-.anchor { padding: 0 8px; color: var(--muted); font-weight: 400; text-decoration: none; }
+.anchor { float: right; margin: -10px 0; padding: 10px 0 10px 12px; font-size: .875rem; line-height: 1.5625rem; color: var(--muted); font-weight: 400; text-decoration: none; }
 .anchor:hover, .anchor:focus-visible { color: var(--accent); }
-.table { overflow-x: auto; margin: 0 0 24px; }
+/* The amber edge shows only while columns are hidden to the right. */
+.table { overflow-x: auto; margin: 0 0 24px; background: linear-gradient(var(--bg), var(--bg)) right / 20px 100% no-repeat local,
+  linear-gradient(to left, var(--accent) 2px, var(--tint-line) 2px, transparent) right / 20px 100% no-repeat scroll; }
 table { border-collapse: collapse; width: 100%; font-size: .9rem; line-height: 1.45; }
 caption { text-align: left; color: var(--text); font-weight: 600; padding-bottom: 8px; }
 th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); min-width: 84px; overflow-wrap: normal; }
 th { color: var(--muted); font-weight: 600; }
-.term { padding: 0; border: 0; border-bottom: 1px dotted var(--accent); background: none; color: var(--text); cursor: help; user-select: text; text-align: inherit; }
+.joined { white-space: nowrap; }
+.term { white-space: normal; padding: 0; border: 0; border-bottom: 1px dotted var(--accent); background: none; color: var(--text); cursor: help; user-select: text; text-align: inherit; }
 #tip { position: fixed; inset: auto; margin: 0; padding: 12px 16px; border: 1px solid var(--tint-line); border-radius: 8px; background: var(--raised); color: var(--text2); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
 #tip:empty { display: none; }
 #tip p { margin: 4px 0 0; }
@@ -111,7 +114,7 @@ th { color: var(--muted); font-weight: 600; }
 /* Lists of pages, dates and terms */
 .cards, .dates { list-style: none; padding: 0; }
 .cards li { padding: 12px 0; margin: 0; border-bottom: 1px solid var(--line); }
-.cards a { text-decoration: none; }
+.cards a { display: block; margin: -12px 0 -4px; padding: 12px 0 8px; text-decoration: none; }
 .cards a:hover strong { color: var(--accent); }
 .cards p { margin: 4px 0 0; }
 .tag { display: inline-block; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: .75rem; text-decoration: none; }
@@ -131,7 +134,7 @@ dl > :target { background: var(--tint); }
 @media screen and (max-width: 760px) {
   :root { --top: 64px; }
   .top { flex-wrap: wrap; top: -56px; padding: 8px 16px 4px; }
-  .top nav { order: 1; flex: 1 0 100%; margin: 0 -8px; }
+  .top nav { order: 1; flex: 1 0 100%; flex-wrap: wrap; margin: 0 -8px; }
   .top nav a { padding: 0 8px; }
   #search { flex: 1; width: 0; }
   .layout { padding: 24px 16px; }
@@ -141,7 +144,7 @@ dl > :target { background: var(--tint); }
   .on-home .cards p { display: none; }
   .on-home .tag { flex: none; }
   .on-home .cards li { padding: 0; }
-  .on-home .cards a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 8px 0; line-height: 1.3; }
+  .on-home .cards a { display: flex; margin: 0; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 8px 0; line-height: 1.3; }
   .on-home main section { margin-top: 24px; }
   .on-home main h2 { margin-bottom: 4px; }
   .wide { width: max-content; min-width: 100%; }
@@ -161,7 +164,7 @@ dl > :target { background: var(--tint); }
   .top, .on-page #sidebar, .chips, .anchor, .up, #tip, .skip, #theme, select { display: none; }
   .layout, .on-page .layout { display: block; max-width: none; padding: 0; }
   main { max-width: none; }
-  .table { overflow: visible; }
+  .table { overflow: visible; background: none; }
   .term { border: 0; }
   h2, h3, caption { break-after: avoid; }
   li, tr { break-inside: avoid; }

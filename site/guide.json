@@ -442,6 +442,7 @@
     {
      "id": "credit-cards",
      "title": "Credit cards",
+     "also": "transactor, revolver, prime credit card",
      "about": "Balances on credit cards held by individuals.",
      "choices": [
       {

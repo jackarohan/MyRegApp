@@ -112,7 +112,7 @@ function pageView(id) {
   }
   const { title, short, category, summary, cfr } = page.meta;
   const heading = (key, name) =>
-    `<h2>${esc(name)} <a class="anchor" href="#/${id}/${key}" aria-label="Link to ${esc(name)}">#</a></h2>`;
+    `<h2>${esc(name)} <a class="anchor" href="#/${id}/sections">Sections</a></h2>`;
   const section = s => `<section id="/${id}/${s.slug}" class="${s.slug}">
     ${heading(s.slug, s.name)}${s.slug === 'history' ? historyList(page) : blocks(s.lines)}</section>`;
   const inShort = page.sections.filter(s => s.slug === 'in-short');
@@ -130,7 +130,7 @@ function pageView(id) {
       ${rules.length ? `<p class="cfr">Regulation text: ${rules.join(' · ')}</p>` : ''}
       ${inShort.map(section).join('')}
       <section id="/${id}/status" class="status">${statusBlock(id, heading)}</section>
-      <nav class="chips" aria-label="Sections">
+      <nav id="/${id}/sections" class="chips" aria-label="Sections">
         ${others.map(s => `<a href="#/${id}/${s.slug}">${esc(s.name)}</a>`).join('')}</nav>
       ${others.map(section).join('')}
       ${backlinks.length ? `<section class="backlinks"><h2>Mentioned on</h2>
@@ -144,7 +144,7 @@ function statusLink(id) {
   const { checked, now } = status?.[id] || {};
   if (!now) return '';
   const step = nextOf(id).filter(n => n.date >= today()).sort((a, b) => a.date < b.date ? -1 : 1)[0];
-  const first = step ? `What is next: ${step.when || showDate(step.date)}` : 'Where it stands';
+  const first = step ? `Next step: ${step.when || showDate(step.date)}` : 'Where it stands';
   return `<p class="status-link"><a href="#/${id}/status">${esc(first)}.${
     checked ? ` Checked ${esc(showDate(checked))}` : ''}</a></p>`;
 }
@@ -243,11 +243,15 @@ function searchPage(id, words, query) {
   if (!hasAll([names, ...parts.map(p => p.text)].join(' '), words)) return null;
   const inName = hasAll(names, words);
   const exact = [id, meta.short, meta.title].some(n => sameName(n, query));
-  const count = p => words.filter(w => w.test(p.text)).length;
-  const best = inName ? parts[0] : parts.reduce((a, b) => count(b) > count(a) ? b : a);
-  const matches = parts.filter(p => count(p) === words.length).length;
+  const phrase = phraseOf(words);
+  const count = p => words.filter(w => w.test(p.text)).length + phrase.test(p.text);
+  const heading = sections.find(s => s.lines.some(l => /^(###|\*\*[^*]+\*\*$)/.test(l) && phrase.test(l)));
+  const best = inName ? parts[0] : parts.find(p => heading && p.url.endsWith(`/${heading.slug}`))
+    ?? parts.reduce((a, b) => count(b) > count(a) ? b : a);
+  const matches = parts.filter(p => count(p) >= words.length).length;
   return { url: best.url, title: meta.title, tag: meta.short || id, text: snippet(best.text, words),
-    score: (exact ? 1000 : 0) + (inName ? 500 : 0) + (hasAll(meta.summary || '', words) ? 100 : 0) + matches };
+    score: (exact ? 1000 : 0) + (inName ? 500 : 0) + (heading ? 200 : 0) + (hasAll(meta.summary || '', words) ? 100 : 0)
+      + 10 * words.filter(w => w.test(names)).length + matches };
 }
 
 function searchTerm({ term, def }, words, query) {
@@ -256,13 +260,22 @@ function searchTerm({ term, def }, words, query) {
   return { url: `#/glossary/${slug(term)}`, title: term, tag: 'Glossary', text: plain(def), score };
 }
 
-/* Finds guide items by title and by "also", the other names bankers use. */
+/* Finds guide items by title, by "also" (the other names bankers use) and, ranked last, by description. */
 function searchGuide(entry, words, query) {
-  return hasAll(`${entry.title} ${entry.also ?? ''}`, words) ? { ...entry, score: sameName(entry.title, query) ? 800 : 300 } : null;
+  const names = `${entry.title} ${entry.also ?? ''}`;
+  if (!hasAll(`${names} ${entry.text}`, words)) return null;
+  return { ...entry, score: sameName(entry.title, query) ? 800 : hasAll(names, words) ? 300 : 0 };
 }
 
+/* The words together, in order. */
+const phraseOf = words => new RegExp(words.map(w => w.source).join('[\\s-]+'), 'i');
+
+/* Text around the whole phrase, or else around the place where most of the words are close together. */
 function snippet(text, words) {
-  const at = Math.max(0, Math.min(...words.map(w => text.search(w)).filter(n => n >= 0), text.length));
+  const starts = words.flatMap(w => [...text.matchAll(new RegExp(w, 'gi'))].map(m => m.index)).sort((a, b) => a - b);
+  const near = n => words.filter(w => w.test(text.slice(n, n + 80))).length;
+  const phrase = text.search(phraseOf(words));
+  const at = phrase >= 0 ? phrase : starts.reduce((a, b) => near(b) > near(a) ? b : a, starts[0] ?? text.length);
   const start = at < 80 || at === text.length ? 0 : text.indexOf(' ', at - 70) + 1;
   const end = text.length <= start + 220 ? text.length : text.lastIndexOf(' ', start + 220);
   return (start ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
@@ -283,6 +296,11 @@ searchBox.addEventListener('input', () => {
   scrollTo(0, 0);
 });
 
+/* Enter goes to the first result. On a phone this also closes the keyboard. */
+searchBox.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && parseHash().query) (main.querySelector('.cards a') ?? main).focus();
+});
+
 document.addEventListener('keydown', event => {
   if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input, select')) return;
   event.preventDefault();
@@ -297,7 +315,7 @@ function addTerms(section) {
   const byTerm = new Map(glossary.map(g => [g.term, g]));
   const names = [...byTerm.keys()].sort((a, b) => b.length - a.length).map(escRegExp);
   if (!names.length) return;
-  const pattern = new RegExp(`(?<![\\w-])(?:${names.join('|')})(?![\\w-])`, 'g');
+  const pattern = new RegExp(`(\\(?)(?<![\\w-])(${names.join('|')})(?![\\w-])([).,;:]*)`, 'g');
   const seen = new Set();
   const walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
   const nodes = [];
@@ -306,14 +324,18 @@ function addTerms(section) {
     const pieces = [];
     let last = 0;
     for (const match of node.data.matchAll(pattern)) {
-      if (seen.has(match[0])) continue;
-      seen.add(match[0]);
+      const [all, before, term, after] = match;
+      if (seen.has(term)) continue;
+      seen.add(term);
       const button = document.createElement('button');
-      Object.assign(button, { type: 'button', className: 'term', textContent: match[0], title: plain(byTerm.get(match[0]).def) });
+      Object.assign(button, { type: 'button', className: 'term', textContent: term, title: plain(byTerm.get(term).def) });
       button.setAttribute('popovertarget', 'tip');
       button.setAttribute('popovertargetaction', 'show');
-      pieces.push(node.data.slice(last, match.index), button);
-      last = match.index + match[0].length;
+      const joined = document.createElement('span');  // keeps brackets and commas on the same line as the term
+      joined.className = 'joined';
+      joined.append(before, button, after);
+      pieces.push(node.data.slice(last, match.index), joined);
+      last = match.index + all.length;
     }
     if (pieces.length) node.replaceWith(...pieces, node.data.slice(last));
   }

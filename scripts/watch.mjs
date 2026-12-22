@@ -1,7 +1,7 @@
-/* Weekly rule watcher. Usage: node scripts/watch.mjs [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--dry-run] [--pages DIR]
+/* Weekly rule watcher. Usage: node scripts/watch.mjs [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--dry-run]
    Reads official sources, matches them with the "cfr" and "watch" lines of each page, and opens one GitHub issue per change.
    --dry-run prints instead of writing. With --since it replays week by week, as if no issue existed before.
-   --pages reads page files from another folder, to test other terms. Exits 1 if a source failed. */
+   Exits 1 if a source failed. */
 import { readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +19,7 @@ const inWindow = date => date >= SINCE && date <= UNTIL;
 
 /* ---------- Pages and their terms ---------- */
 
-const DIR = arg('--pages') || fileURLToPath(new URL('../site/pages/', import.meta.url));
+const DIR = fileURLToPath(new URL('../site/pages/', import.meta.url));
 const pages = readdirSync(DIR).filter(f => f.endsWith('.md')).map(file => {
   const { meta } = parsePage(readFileSync(join(DIR, file), 'utf8'));
   return {
@@ -171,7 +171,7 @@ const covers = (rule, ids) => { const m = match(rule); return ids.every(id => m 
 /* ---------- Matching ---------- */
 
 /* Regular items that change no rule. */
-const ROUTINE = /enforcement (action|order)|banks examined for CRA|CRA (examination schedule|evaluations|performance evaluations)|sunshine act|information collection|^formations of|^change in bank control|testif(y|ies)|testimony|deposit insurance application|board of directors meeting|civil money penalt|CRA evaluation schedule|^(acting )?comptroller |^secretary |^statement by/i;
+const ROUTINE = /enforcement (action|order)|banks examined for CRA|CRA (examination schedule|evaluations|performance evaluations)|sunshine act|information collection|^formations of|^change in bank control|testif(y|ies)|testimony|deposit insurance application|board of directors meeting|civil money penalt|CRA evaluation schedule|^(acting )?comptroller |^secretary |^statement by|^reporting forms and instructions|will be released on/i;
 const stageOf = ({ title, type }) => type === 'Rule' ? 'final' : type === 'Proposed Rule' || /propos|comment/i.test(title) ? 'proposal' : /final|adopt/i.test(title) ? 'final' : 'other';
 
 function match(item) {

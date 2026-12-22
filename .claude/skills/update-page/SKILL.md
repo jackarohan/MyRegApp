@@ -10,9 +10,9 @@ Goal: one confirmed change, live on myreg.app, usually touching only `site/pages
    - Proposed, or final but not yet effective: change only `now` and `next` in `site/status.json`. The link there is enough, the page's Sources need no line.
    - In effect: rewrite the page as if the rule had always read this way, add one History line and the source, and remove the matching `next` entry.
    - Yearly recheck: compare the whole page with its sources.
-   - Search `site/` for the old number or date and fix other mentions: pages, glossary, guide. Set `checked` to today for pages actually compared.
+   - Search `site/`, including `.js` files, for the old number or date and fix other mentions: pages, glossary, guide. Set `checked` to today for pages actually compared.
 4. **Check by someone else.** Give the diff to the `fact-checker` agent. Fix what it finds and send it back until it passes. After three failures, stop and tell the owner what is unresolved.
-5. **Run** `node scripts/check.mjs`, and `node scripts/guide-test.mjs` if the guide changed. Look at the page locally at 390 and 1280 pixels wide: `python3 -m http.server 8000 -d site` (any free port, stop it afterwards).
+5. **Run** `node scripts/check.mjs --no-dates`, and `node scripts/guide-test.mjs` if the guide changed. If a page, script or style changed, look at it locally at 390 and 1280 pixels wide: `python3 -m http.server 8000 -d site` (any free port, stop it afterwards).
 6. **Publish.** Stage only the files you changed, by name. Commit, then `git push origin main`. Never force push. Batch related pages in one push.
 7. **Confirm.** Wait about a minute, open https://myreg.app/#/<id> and check that the change shows and the console is clean. If the site is broken, `git revert` first and look for the cause second. If the change does not show, look at the commit's checks on GitHub and the deploy log on Netlify.
 8. **Close** the issue with one line, and the commit if there is one. Report: what changed, sources, anything unconfirmed.

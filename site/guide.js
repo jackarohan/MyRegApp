@@ -282,7 +282,7 @@ function mapView() {
     title: 'Final rule guide',
     html: `<div class="guide"><h1>Final rule guide</h1>
       <p class="lead">Risk weights under the two approaches in the ${outside(data.source.url, 'final capital rule')}, effective January 1, 2028.
-        Until then the <a href="#/cap-adequacy">current rule</a> applies.</p>
+        <a href="#/cap-adequacy">Capital adequacy</a> has the rule in force.</p>
       <ul><li><strong>Standardized (SA):</strong> most banks. No separate operational risk charge, but some weights were set higher to allow for it.</li>
         <li><strong>Expanded (ERBA):</strong> Category I and II banks, and any bank that elects it. <strong>Its numbers here leave out operational risk</strong>, which needs separate capital.</li></ul>
       <p class="note">Points apart are for the same choices. “In words” means the answer is not one number.</p>
@@ -298,9 +298,11 @@ function draw([, groupId, itemId], params) {
 }
 
 /* Items as { url, title, tag, text, also } for the site search. */
-const entries = () => (data?.groups ?? []).flatMap(g => [
-  ...(hasPools(g) ? [{ url: `#/guide/${g.id}/calculator`, title: 'Securitization calculator', text: g.calculator.about }] : []),
-  ...g.items.map(i => ({ url: `#/guide/${g.id}/${i.id}`, title: i.title, also: i.also, text: i.about }))].map(e => ({ ...e, tag: 'Final rule guide' })));
+const entries = () => !data ? [] : [{ url: '#/guide', title: 'Final rule guide', also: 'risk weights 2028 ERBA SA', tag: 'Final rule guide',
+  text: 'Risk weights under the standardized and expanded approaches from January 1, 2028, exposure by exposure.' },
+...data.groups.flatMap(g => [
+  ...(hasPools(g) ? [{ url: `#/guide/${g.id}/calculator`, title: 'Securitization calculator', also: 'tranche', text: g.calculator.about }] : []),
+  ...g.items.map(i => ({ url: `#/guide/${g.id}/${i.id}`, title: i.title, also: i.also, text: i.about }))].map(e => ({ ...e, tag: 'Final rule guide' })))];
 
 let loading;
 const load = () => loading ??= fetch('/guide.json').then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)))

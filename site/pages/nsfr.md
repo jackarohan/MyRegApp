@@ -17,7 +17,7 @@ Categories are explained on the [tailoring page](#/tailoring). The share of RSF 
 
 U.S. intermediate holding companies of foreign banks are covered on the same category scale. U.S. branches and agencies of foreign banks are not covered by this rule.
 
-Bank subsidiaries of global systemically important banks (GSIBs) and of Category II and III firms are covered in their own right once they reach $10 billion in assets.
+Bank subsidiaries of global systemically important banks (G-SIBs) and of Category II and III firms are covered in their own right once they reach $10 billion in assets.
 
 The Federal Reserve rule is subparts K to N of [12 CFR 249](https://www.ecfr.gov/current/title-12/part-249). The OCC and FDIC versions are in 12 CFR 50 and 12 CFR 329.
 

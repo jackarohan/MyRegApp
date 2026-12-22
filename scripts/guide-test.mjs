@@ -1,7 +1,7 @@
-/* Tests the final rule guide. Usage: node scripts/guide-test.mjs [guide data file, default site/guide.json]
+/* Tests the final rule guide. Usage: node scripts/guide-test.mjs
    Exits 1 if any test fails. Page numbers are PDF pages of the December 10, 2026 final rule. */
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { secSA, poolKg, poolKa, poolRiskWeight, lookThrough, KINDS, MAX_RW } from '../site/sec-sa.js';
 import { findRule, picksFrom, allPicks, range, gap, readInputs, sliceUp, sliceMessages } from '../site/guide.js';
@@ -134,10 +134,9 @@ test('calculator messages', () => {
 });
 
 /* ---------- Data ---------- */
-const file = process.argv[2] ?? new URL('../site/guide.json', import.meta.url);
-const missing = !process.argv[2] && !existsSync(file) && 'site/guide.json does not exist yet';
+const file = new URL('../site/guide.json', import.meta.url);
 
-test('guide data: every combination of choices resolves', { skip: missing }, () => {
+test('guide data: every combination of choices resolves', () => {
   const data = JSON.parse(readFileSync(file, 'utf8'));
   for (const group of data.groups ?? [data]) {
     for (const item of group.items) checkItem(item, `${group.id}/${item.id}`);
@@ -178,9 +177,6 @@ function checkItem(item, name) {
   }
 }
 
-/* site/guide.json leaves out the sources of single constants and pools. The full group files have them. */
-const checkSourceIfGiven = (source, name) => source.section && checkSource(source, name);
-
 /* The calculator's constants must be the ones the code uses, and every pool must give a result for the default slices. */
 function checkCalculator({ sources, constants, kinds, pools, defaults }) {
   for (const approach of ['sa', 'erba']) checkSource(sources[approach], `calculator ${approach}`);
@@ -191,14 +187,14 @@ function checkCalculator({ sources, constants, kinds, pools, defaults }) {
   near(constants.kgPer100.value, poolKg(100), 1e-12);
   near(constants.delinquentCharge.value, poolKa(0, 1), 1e-12);
   for (const [name, constant] of [...Object.entries(constants), ...Object.entries(kinds)]) {
-    for (const approach of ['sa', 'erba']) checkSourceIfGiven(constant[approach] ?? {}, `${name} ${approach}`);
+    for (const approach of ['sa', 'erba']) checkSource(constant[approach], `${name} ${approach}`);
   }
   assert.equal(defaults.slices[0].a, 0);
   assert.equal(defaults.slices.at(-1).d, 1);
   for (const pool of pools) for (const approach of ['sa', 'erba']) {
     const { rw, pastDue } = pool[approach];
-    checkSourceIfGiven(pool[approach], `${pool.id} ${approach}`);
-    checkSourceIfGiven(pastDue, `${pool.id} ${approach} past due`);
+    checkSource(pool[approach], `${pool.id} ${approach}`);
+    checkSource(pastDue, `${pool.id} ${approach} past due`);
     const kg = poolKg(poolRiskWeight(rw, pastDue.rw, defaults.w));
     defaults.slices.forEach(({ a, d }, i) => {
       if (i) assert.equal(a, defaults.slices[i - 1].d);

@@ -10,7 +10,6 @@ watch: regulatory capital rule; community bank leverage ratio; countercyclical c
 - Minimum ratios to risk-weighted assets (RWA): 4.5% common equity tier 1 (CET1), 6% tier 1 and 8% total capital.
 - Minimum tier 1 leverage ratio: 4% of average total assets.
 - Buffers sit on top. Most banks need a further 2.5% of CET1 to pay dividends and bonuses freely.
-- Large banks' total CET1 requirements range from 7.0% to 16.0%.
 - Qualifying banks under $10 billion can use one ratio instead: tier 1 leverage above 8%.
 
 ## Who it applies to
@@ -36,7 +35,7 @@ The rules cover insured banks and savings associations, bank holding companies, 
 |---|---|---|
 | Capital conservation buffer | 2.5% | Firms without a stress capital buffer |
 | [Stress capital buffer](#/scb) | 2.5% or more | Firms in the Federal Reserve's capital plan rule, generally $100 billion or more |
-| [G-SIB surcharge](#/gsib) | 1.0% to 4.5% in 2026 | Global systemically important banks (G-SIBs) |
+| [G-SIB surcharge](#/gsib) | Set for each firm | Global systemically important banks (G-SIBs) |
 | Countercyclical capital buffer | 0% to 2.5%, set at 0% for U.S. exposures | Categories I to III |
 
 For Category I and II firms, a fixed 2.5% replaces the stress capital buffer when testing the advanced approaches ratios.

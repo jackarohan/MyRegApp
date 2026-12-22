@@ -8,7 +8,7 @@ watch: Community Reinvestment Act; CRA regulations; CRA asset-size thresholds; C
 ---
 ## In short
 - Exams follow the 1995 rules, as amended. A federal court blocked the 2023 overhaul before it took effect.
-- For 2026, a small bank has assets under $1.649 billion. An intermediate small bank has at least $412 million and less than $1.649 billion.
+- Size decides the tests. The dollar thresholds change every year and are in the [table](#/cra/who-it-applies-to).
 - Large banks face lending, investment and service tests. Smaller banks face fewer tests.
 - Regulators consider the CRA record when a bank applies to merge, open a branch or move one.
 
@@ -23,7 +23,7 @@ The Community Reinvestment Act (CRA) covers insured banks and savings associatio
 | Intermediate small | $412 million to under $1.649 billion | Lending test and community development test |
 | Large | $1.649 billion or more | Lending, investment and service tests |
 
-These thresholds took effect January 1 for OCC banks and January 7 for Federal Reserve and FDIC banks. Size is measured on December 31. A bank is small if it was under $1.649 billion at either of the prior two year-ends. It is intermediate small if it was also at or above $412 million at both. The agencies adjust the thresholds each year for inflation.
+These thresholds took effect January 1 for OCC banks and January 7 for Federal Reserve and FDIC banks. Size is measured on December 31. A bank is small if it was under the large-bank line at either of the prior two year-ends. It is intermediate small if it was also at or above the intermediate small minimum in the table at both. The agencies adjust the thresholds each year for inflation.
 
 ## Requirements
 **Assessment areas.** A bank draws the areas where its record is judged. They must include its main office, branches and deposit-taking machines, plus the surrounding areas where it makes a substantial portion of its loans. They may not reflect illegal discrimination or arbitrarily leave out low- or moderate-income areas.

@@ -9,9 +9,8 @@ watch: stress capital buffer; capital plan rule; large bank capital requirements
 ## In short
 - The stress capital buffer (SCB) is at least 2.5% of risk-weighted assets (RWA), met with Common Equity Tier 1 (CET1) capital.
 - It equals the fall in the CET1 ratio in the Federal Reserve's stress test plus four quarters of planned common dividends.
-- Published SCBs range from 2.5% to 11.5%.
 - The Board gives notice by June 30, sets the final SCB by September 30 and makes it effective on January 1.
-- From the 2028 calculation, the stress decline is averaged over two annual tests.
+- Two-year averaging of the stress decline starts with the SCBs set in 2028, which take effect on January 1, 2029.
 
 ## Who it applies to
 The SCB applies to bank holding companies, covered savings and loan holding companies and U.S. intermediate holding companies with $100 billion or more in total consolidated assets. A firm uses 2.5% until it receives its first SCB.

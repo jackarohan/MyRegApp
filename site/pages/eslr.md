@@ -33,7 +33,7 @@ A firm must hold tier 1 capital above 3% plus its buffer to avoid limits on divi
 | 3.5% | 1.75% | 1.00% (cap) | 4.75% | 4.00% |
 | 4.5% | 2.25% | 1.00% (cap) | 5.25% | 4.00% |
 
-Use the method 1 figure, not the surcharge a firm reports. A [G-SIB's surcharge](#/gsib) is the higher of method 1 and method 2.
+Use the method 1 figure, not the surcharge a firm reports. A [G-SIB's surcharge](#/gsib) is the higher of method 1 and method 2. The firm table there does not show method 1 separately. To work it out, use the [method 1 formula and bands](#/gsib/how-it-is-calculated).
 
 The holding company leverage buffer for [total loss-absorbing capacity](#/tlac) uses the same calibration.
 

@@ -11,7 +11,7 @@ watch: risk-based capital surcharges for global systemically important; GSIB sur
 - The surcharge is met with Common Equity Tier 1 (CET1) capital and sits inside the capital buffer.
 - Each firm calculates two scores a year. The higher resulting surcharge applies.
 - A Method 1 score of 130 basis points or more makes a firm a G-SIB.
-- The Board says surcharges stay at 2026 levels through December 31, 2027. It capped the two firms whose surcharges were due to rise. A revised Method 2 applies from January 1, 2028.
+- A revised Method 2 applies from January 1, 2028.
 
 ## Who it applies to
 U.S. bank holding companies in [Category I, II or III](#/tailoring) must calculate a Method 1 score by December 31 each year. A score of 130 or more identifies the firm as a G-SIB. Subsidiaries of foreign banking organizations are outside the rule.

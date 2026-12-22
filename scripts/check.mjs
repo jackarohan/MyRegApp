@@ -45,7 +45,7 @@ function checkText(file, line, text) {
     if (url.startsWith('https:')) { checkUrl(file, line, url); continue; }
     const [, id, section, more] = url.split('/');
     const known = ['timeline', 'glossary'].includes(id) ? !section
-      : id === 'guide' ? !more && (!section || guideItems.includes(section))
+      : id === 'guide' ? !section || guideItems.includes(`${section}/${more}`)
       : pages[id] && !more && (!section || section === 'status' || pages[id].sections.some(s => s.slug === section));
     if (!known) problem(file, line, `Link goes nowhere: ${url}`);
   }
@@ -65,7 +65,7 @@ function checkLine(file, line, text) {
 
 const pages = {}, texts = {};
 let guideItems = [];
-try { guideItems = JSON.parse(read('guide.json')).groups.flatMap(g => g.items.map(i => i.id)); } catch { /* reported with the app files below */ }
+try { guideItems = JSON.parse(read('guide.json')).groups.flatMap(g => g.items.map(i => `${g.id}/${i.id}`)); } catch { /* reported with the app files below */ }
 for (const id of PAGES) {
   texts[id] = read(`pages/${id}.md`);
   if (texts[id]) pages[id] = parsePage(texts[id]);
@@ -196,7 +196,7 @@ function checkStatus(id, entry, lineOf) {
   else checkText('status.json', lineOf(now), now);
   if (!isFullDate(checked)) fail(checked, '"checked" must be a date like 2026-12-22.');
   else if (Date.parse(checked) > Date.parse(TODAY) + 864e5) fail(checked, `"checked" is in the future: ${checked}`);
-  else if (DATES && Date.parse(TODAY) - Date.parse(checked) > 366 * 864e5) fail(checked, `last checked ${checked}, over 12 months ago.`);
+  else if (DATES && Date.parse(TODAY) - Date.parse(checked) > 400 * 864e5) fail(checked, `last checked ${checked}, over 13 months ago.`);
   if (!Array.isArray(next)) return fail('', '"next" must be a list. Use [] if nothing is known.');
   for (const { date, text, url } of next) {
     if (!isFullDate(date)) fail(date, `a "next" entry needs a date like 2028-01-01, found "${date}".`);

@@ -8,27 +8,27 @@ watch: total loss-absorbing capacity; TLAC; long-term debt requirement; long-ter
 ---
 ## In short
 - Total loss-absorbing capacity (TLAC) is equity plus eligible long-term debt (LTD) issued by the top-tier holding company.
-- U.S. global systemically important banks (GSIBs) must hold TLAC of at least 18% of risk-weighted assets (RWA) or 7.5% of total leverage exposure, whichever is greater. Buffers sit on top.
-- They must also hold eligible LTD of at least 6% of RWA plus the GSIB surcharge, or 2.5% of total leverage exposure plus the leverage buffer, whichever is greater.
+- U.S. global systemically important banks (G-SIBs) must hold TLAC of at least 18% of risk-weighted assets (RWA) or 7.5% of total leverage exposure, whichever is greater. Buffers sit on top.
+- They must also hold eligible LTD of at least 6% of RWA plus the G-SIB surcharge, or 2.5% of total leverage exposure plus the leverage buffer, whichever is greater.
 - Tier 2 capital is not a component. Tier 2 debt counts only if it also qualifies as eligible LTD.
-- U.S. intermediate holding companies (IHCs) of foreign GSIBs have separate requirements.
+- U.S. intermediate holding companies (IHCs) of foreign G-SIBs have separate requirements.
 
 ## Who it applies to
-- **U.S. GSIBs**, at the top-tier holding company: subpart G of [12 CFR 252](https://www.ecfr.gov/current/title-12/part-252). A bank holding company that becomes a GSIB has three years to comply. The [GSIB page](#/gsib) covers how firms are identified.
-- **U.S. IHCs controlled by foreign GSIBs**: subpart P.
+- **U.S. G-SIBs**, at the top-tier holding company: subpart G of [12 CFR 252](https://www.ecfr.gov/current/title-12/part-252). A bank holding company that becomes a G-SIB has three years to comply. The [G-SIB page](#/gsib) covers how firms are identified.
+- **U.S. IHCs controlled by foreign G-SIBs**: subpart P.
 
-No other U.S. banking organization is subject to these requirements. U.S. GSIBs have no internal TLAC requirement for their subsidiaries under this rule.
+No other U.S. banking organization is subject to these requirements. U.S. G-SIBs have no internal TLAC requirement for their subsidiaries under this rule.
 
 ## Requirements
-**U.S. GSIBs (12 CFR 252.62 and 252.63)**
+**U.S. G-SIBs (12 CFR 252.62 and 252.63)**
 
 | Requirement | Share of RWA | Share of total leverage exposure |
 |---|---|---|
 | Minimum TLAC | 18% | 7.5% |
 | TLAC buffer | 2.5% + countercyclical buffer + method 1 surcharge, met with Common Equity Tier 1 (CET1) | 50% of the method 1 surcharge, met with Tier 1 |
-| Minimum eligible LTD | 6% + GSIB surcharge | 2.5% + 50% of the method 1 surcharge |
+| Minimum eligible LTD | 6% + G-SIB surcharge | 2.5% + 50% of the method 1 surcharge |
 
-A firm must meet both columns. The GSIB surcharge in the LTD row is the greater of the method 1 and method 2 results. LTD has no buffer. Falling into a TLAC buffer limits dividends, buybacks and discretionary bonuses. The leverage buffer is the same one described on the [enhanced supplementary leverage ratio page](#/eslr).
+A firm must meet both columns. The G-SIB surcharge in the LTD row is the greater of the method 1 and method 2 results. LTD has no buffer. Falling into a TLAC buffer limits dividends, buybacks and discretionary bonuses. The leverage buffer is the same one described on the [enhanced supplementary leverage ratio page](#/eslr).
 
 **What counts as TLAC.** CET1 and Additional Tier 1 capital issued by the holding company, excluding minority interests, plus eligible LTD.
 
@@ -50,7 +50,7 @@ A firm must meet both columns. The GSIB surcharge in the LTD row is the greater 
 
 Other liabilities owed to outsiders and unrelated to TLAC are capped at 5% of the firm's TLAC, unless its eligible debt is its most junior debt.
 
-**U.S. IHCs of foreign GSIBs (12 CFR 252.162 and 252.165).** Each requirement is the greatest of the measures shown.
+**U.S. IHCs of foreign G-SIBs (12 CFR 252.162 and 252.165).** Each requirement is the greatest of the measures shown.
 
 | Requirement | RWA | Total leverage exposure | Average total assets |
 |---|---|---|---|
@@ -63,7 +63,7 @@ The leverage measure applies only to IHCs subject to the supplementary leverage 
 An IHC that is not expected to enter resolution must issue its LTD to its foreign parent group. If the IHC is in default or in danger of default, and a further condition in 12 CFR 252.163 is met, the Board can order that internal debt converted to CET1.
 
 ## Key concepts
-**How the debt absorbs losses.** Eligible LTD of a U.S. GSIB has no conversion clause. Losses reach its holders in bankruptcy or another resolution proceeding, where their claims can be turned into equity while the critical operations continue. See [resolution planning](#/resolution).
+**How the debt absorbs losses.** Eligible LTD of a U.S. G-SIB has no conversion clause. Losses reach its holders in bankruptcy or another resolution proceeding, where their claims can be turned into equity while the critical operations continue. See [resolution planning](#/resolution).
 
 ## History
 - 2015-11-09: The Financial Stability Board publishes the global TLAC standard.

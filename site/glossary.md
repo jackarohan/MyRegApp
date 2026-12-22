@@ -1,4 +1,4 @@
-**Advanced approaches**: The model-based way of calculating risk-weighted assets that Category I and II firms use beside the standardized approach until January 1, 2028. See [capital adequacy](#/cap-adequacy).
+**Advanced approaches**: The model-based way of calculating risk-weighted assets for Category I and II firms, which ends on January 1, 2028. See [capital adequacy](#/cap-adequacy).
 
 **AFS**: Available-for-sale. Securities whose unrealized gains and losses go to accumulated other comprehensive income (AOCI). They reduce or raise capital only if the bank includes AOCI. See [interest rate risk](#/irrbb).
 
