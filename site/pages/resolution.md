@@ -64,7 +64,7 @@ The 2019 guidance for G-SIBs uses four measures that matter to treasury.
 | Resolution liquidity adequacy and positioning (RLAP) | Can liquid assets cover each material entity's stand-alone net outflows over at least 30 days? |
 | Resolution liquidity execution need (RLEN) | How much liquidity is needed after the parent files to stabilize the surviving entities? |
 
-RLAP treats affiliates like third parties. The parent should file before liquid assets fall below the RLEN estimate. The same guidance expects actionable options to sell parts of the firm, known as separability.
+A material entity is a subsidiary or foreign office that is significant to a critical operation, a core business line or the resolution itself. RLAP treats affiliates like third parties. The parent should file before liquid assets fall below the RLEN estimate. The same guidance expects actionable options to sell parts of the firm, known as separability.
 
 ### Two different plans
 The joint rule plans for the whole company under the Bankruptcy Code. The FDIC rule plans for the bank alone, with the FDIC as receiver.
@@ -93,5 +93,4 @@ The joint rule plans for the whole company under the Bankruptcy Code. The FDIC r
 - [89 FR 66388, guidance for domestic triennial full filers (August 15, 2024)](https://www.federalregister.gov/documents/2024/08/15/2024-18191/guidance-for-resolution-plan-submissions-of-domestic-triennial-full-filers)
 - [89 FR 66510, guidance for foreign triennial full filers (August 15, 2024)](https://www.federalregister.gov/documents/2024/08/15/2024-18186/guidance-for-resolution-plan-submissions-of-foreign-triennial-full-filers)
 - [Feedback on the July 2025 plans (May 22, 2026)](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20260522a.htm)
-- [91 FR 39546, FDIC proposed rule (June 30, 2026)](https://www.federalregister.gov/documents/2026/06/30/2026-13191/resolution-submissions-required-for-covered-insured-depository-institutions)
 - [Feedback on the October 2025 plans (September 29, 2026)](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20260929a.htm)

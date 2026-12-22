@@ -49,7 +49,7 @@ The Dodd-Frank Act added the last two to the statute. The text of Regulation W h
 | Other debt instruments, including loans and receivables | 120% |
 | Stock, leases, and other real or personal property | 130% |
 
-Low-quality assets, securities or other debt issued by an affiliate, the bank's own regulatory capital instruments, guarantees and letters of credit are not eligible. Intangible assets need Federal Reserve approval.
+Low-quality assets, securities or other debt issued by an affiliate, the bank's own regulatory capital instruments, guarantees and letters of credit are not eligible. Intangible assets need Federal Reserve approval. Low-quality assets are mainly those that examiners or the bank or affiliate classify as special mention or worse, those on nonaccrual or more than 30 days past due, and those renegotiated because the borrower is in financial trouble.
 
 **Market terms.** Section 23B applies to covered transactions and also to asset sales to affiliates, service payments and deals where an affiliate acts as agent. Without a comparable market transaction, the terms must be ones the bank would offer a nonaffiliate in good faith.
 

@@ -108,7 +108,7 @@ The [payout limits](#/cap-adequacy/requirements) tighten in steps as the buffer 
 - 2020-10-01: The first SCBs take effect.
 - 2025-04-17: The Board proposes two-year averaging and a January 1 effective date.
 - 2025-10-01: The SCBs in the table above take effect.
-- 2026-02-04: The Board votes to keep existing SCBs until 2027.
+- 2026-02-04: The Board votes to keep existing SCBs until new ones can be calculated in 2027.
 - 2026-09-30: The Board adopts averaging, the January 1 effective date and the revised dividend quarters.
 - 2026-12-01: The amended capital plan rule takes effect.
 
