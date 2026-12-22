@@ -23,14 +23,14 @@ self.addEventListener('fetch', event => {
     return response;
   });
   event.waitUntil(network.catch(() => {}));
-  // Scripts never fall back on a slow network, or old and new files could mix after a change.
-  event.respondWith(answer(network, key, !request.url.endsWith('.js')));
+  // Scripts get longer, so old and new files do not mix on a slow network just after a change.
+  event.respondWith(answer(network, key, request.url.endsWith('.js') ? WAIT * 3 : WAIT));
 });
 
-async function answer(network, key, mayTimeOut) {
-  const wait = Date.now() < slowUntil ? 100 : WAIT;
+async function answer(network, key, limit) {
+  const wait = Date.now() < slowUntil ? 100 : limit;
   const timeout = new Promise(resolve => setTimeout(resolve, wait, 'timeout'));
-  const response = await Promise.race([network.catch(() => null), ...(mayTimeOut ? [timeout] : [])]);
+  const response = await Promise.race([network.catch(() => null), timeout]);
   if (response === 'timeout') slowUntil = Date.now() + 10000;
   else if (response?.ok) return response;
   return (await caches.match(key)) || network;
