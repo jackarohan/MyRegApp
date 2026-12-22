@@ -45,6 +45,8 @@ The final rule changes how risk-weighted assets and capital are measured. The 4.
 | Floors | No output floor. Securitization weights of at least 20% | No output floor. Securitization weights of at least 20%, or 100% for resecuritizations |
 | Transition | None | AOCI phased in over 2028 to 2032. Optional six-month delay for market and CVA risk |
 
+The [final rule guide](#/guide) compares the two approaches exposure by exposure, with a securitization calculator.
+
 The 40% factor for undrawn commitments also applies in the [supplementary leverage ratio](#/eslr), where the minimum factor stays 10%.
 
 The 72.5% output floor is a Basel standard that neither U.S. rule contains.

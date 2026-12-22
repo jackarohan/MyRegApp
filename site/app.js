@@ -1,6 +1,7 @@
 /* MyRegApp. Loads the Markdown pages, status.json and glossary.md, then draws the view named by the URL hash.
    File formats and the page list are in format.js. Colour theme is in theme.js. */
 import { PAGES, CATEGORIES, LINK, slug, parsePage, parseHistory, parseGlossary, parseCfr } from './format.js';
+import { guide } from './guide.js';
 
 const $ = id => document.getElementById(id);
 const main = $('main'), sidebar = $('sidebar'), searchBox = $('search'), tip = $('tip');
@@ -217,7 +218,8 @@ const patterns = query => query.split(/[\s-]+/).filter(Boolean)
 function searchView(query) {
   const words = patterns(query);
   if (!words.length) return homeView();
-  const hits = [...PAGES.filter(id => pages[id]).map(id => searchPage(id, words, query)), ...glossary.map(g => searchTerm(g, words, query))]
+  const hits = [...PAGES.filter(id => pages[id]).map(id => searchPage(id, words, query)), ...glossary.map(g => searchTerm(g, words, query)),
+    ...guide.entries().map(e => searchGuide(e, words, query))]
     .filter(Boolean).sort((a, b) => b.score - a.score);
   return {
     title: `Search: ${query}`,
@@ -252,6 +254,11 @@ function searchTerm({ term, def }, words, query) {
   if (!hasAll(`${term} ${def}`, words)) return null;
   const score = sameName(term, query) ? 900 : hasAll(term, words) ? 400 : 0;
   return { url: `#/glossary/${slug(term)}`, title: term, tag: 'Glossary', text: plain(def), score };
+}
+
+/* Finds guide items by title and by "also", the other names bankers use. */
+function searchGuide(entry, words, query) {
+  return hasAll(`${entry.title} ${entry.also ?? ''}`, words) ? { ...entry, score: sameName(entry.title, query) ? 800 : 300 } : null;
 }
 
 function snippet(text, words) {
@@ -333,6 +340,7 @@ document.addEventListener('click', event => {
 const VIEWS = {
   timeline: { draw: ([, id]) => timelineView(id) },
   glossary: { draw: glossaryView },
+  guide,
 };
 
 /* "#/lcr/requirements?q=x" -> { parts: ['lcr', 'requirements'], params, query: 'x' } */
@@ -465,6 +473,8 @@ show();
 place();
 await everything;
 show();
+await guide.load();  // for search and offline use
+if (parseHash().query) show();
 
 /* Offline: keep a copy of every file this visit used, including those fetched before the worker took over. */
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').then(async () => {

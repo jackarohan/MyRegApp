@@ -45,6 +45,7 @@ function checkText(file, line, text) {
     if (url.startsWith('https:')) { checkUrl(file, line, url); continue; }
     const [, id, section, more] = url.split('/');
     const known = ['timeline', 'glossary'].includes(id) ? !section
+      : id === 'guide' ? !more && (!section || guideItems.includes(section))
       : pages[id] && !more && (!section || section === 'status' || pages[id].sections.some(s => s.slug === section));
     if (!known) problem(file, line, `Link goes nowhere: ${url}`);
   }
@@ -63,6 +64,8 @@ function checkLine(file, line, text) {
 /* ---------- Pages ---------- */
 
 const pages = {}, texts = {};
+let guideItems = [];
+try { guideItems = JSON.parse(read('guide.json')).groups.flatMap(g => g.items.map(i => i.id)); } catch { /* reported with the app files below */ }
 for (const id of PAGES) {
   texts[id] = read(`pages/${id}.md`);
   if (texts[id]) pages[id] = parsePage(texts[id]);

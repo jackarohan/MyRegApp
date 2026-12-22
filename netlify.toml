@@ -1,9 +1,9 @@
 [build]
   publish = "site"
-  # The check stops a broken edit from going live. Date checks run weekly instead, so an old date never blocks a deploy.
-  command = "node scripts/check.mjs --no-dates"
+  # The checks stop a broken edit from going live. Date checks run weekly instead, so an old date never blocks a deploy.
+  command = "node scripts/check.mjs --no-dates && node scripts/guide-test.mjs"
   # Exit 0 skips the deploy. Skip only when there is an earlier build to compare with and nothing published has changed.
-  ignore = "test \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- site netlify.toml scripts/check.mjs"
+  ignore = "test \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- site netlify.toml scripts/check.mjs scripts/guide-test.mjs"
 
 [build.environment]
   NODE_VERSION = "24"

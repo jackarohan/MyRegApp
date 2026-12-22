@@ -14,3 +14,4 @@ jobs:
           node-version: 24
       # Date checks are left to the weekly job, so an old date never blocks an edit.
       - run: node scripts/check.mjs --no-dates
+      - run: node scripts/guide-test.mjs
