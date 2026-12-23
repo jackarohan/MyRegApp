@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { secSA, poolKg, poolKa, poolRiskWeight, lookThrough, KINDS, MAX_RW } from '../site/sec-sa.js';
-import { findRule, picksFrom, allPicks, range, gap, readInputs, sliceUp, sliceMessages } from '../site/guide.js';
+import { optionOf, allRows, range, same, moved, MOVED, prose, readInputs, sliceUp, sliceMessages } from '../site/guide.js';
 
 const near = (got, want, tolerance, label) =>
   assert.ok(Math.abs(got - want) <= tolerance, `${label ?? ''} got ${got}, expected ${want}`);
@@ -88,22 +88,27 @@ test('slices add up to the whole pool, and lower slices never weigh less', () =>
 });
 
 /* ---------- Lookup logic in guide.js ---------- */
-const sample = {
-  choices: [{ id: 'size', label: 'Size', options: [['s', 'Small'], ['l', 'Large']] }, { id: 'late', label: 'Late?', options: [['n', 'No'], ['y', 'Yes']] }],
-  sa: { rules: [{ rw: 90 }] },
-  erba: { rules: [{ when: { late: ['y'] }, text: 'Deducted' }, { when: { size: ['s'] }, rw: 45 }, { rw: 100 }] },
-};
+const row = (sa, erba, factor) => ({ name: 'x', sa, erba, factor });
 
 test('guide lookup', () => {
-  assert.equal(allPicks(sample).length, 4);
-  assert.deepEqual(allPicks({ choices: [] }), [{}]);
-  assert.equal(findRule(sample.erba.rules, { size: 's', late: 'y' }).text, 'Deducted', 'first match wins');
-  assert.equal(findRule(sample.erba.rules, { size: 'l', late: 'n' }).rw, 100, 'default rule');
-  assert.deepEqual(picksFrom(sample, new URLSearchParams('size=l&late=bogus')), { size: 'l', late: 'n' });
-  assert.deepEqual(range(sample, 'erba'), { low: 45, high: 100, numbers: true, words: true });
-  assert.equal(range({ choices: [], sa: { rules: [{ text: 'x' }] } }, 'sa').numbers, false);
-  assert.equal(gap(sample), 45, 'words are skipped, the same choices are compared');
-  assert.equal(gap({ ...sample, unit: 'conversion factor' }), 0);
+  const item = { choice: { id: 'late', options: [{ id: 'n', rows: [row(90, 45)] }, { id: 'y', rows: [row(90, 100), row('Deducted', 'Deducted')] }] } };
+  assert.equal(optionOf(item, new URLSearchParams('late=y')).id, 'y');
+  assert.equal(optionOf(item, new URLSearchParams('late=bogus')).id, 'n', 'the first option is the default');
+  assert.equal(optionOf({ rows: [] }, new URLSearchParams()), undefined);
+  assert.equal(allRows(item).length, 3);
+  assert.deepEqual(range(item, 'erba'), { low: 45, high: 100, factors: false });
+  assert.equal(range({ rows: [row('a', 'b')] }, 'sa'), null, 'answers in words have no range');
+  assert.deepEqual(range({ rows: [row(90, 75), row(0, 10, true)] }, 'erba'), { low: 75, high: 75, factors: false }, 'risk weights and conversion factors are not mixed');
+  assert.deepEqual(range({ rows: [row(0, 10, true)] }, 'erba'), { low: 10, high: 10, factors: true });
+  assert.ok(same({ rows: [row(50, 50), row('Deducted', 'Deducted')] }));
+  assert.ok(!same(item));
+  assert.ok(!same({ rows: [row(50, 50)], map: { sa: 'a', erba: 'b' } }), 'an item with map text is never called the same');
+});
+
+test('page numbers become links, section numbers do not', () => {
+  const linked = text => prose(text).match(/#page=\d+/g) ?? [];
+  assert.deepEqual(linked('See PDF p. 14, 22 and 43.'), ['#page=14', '#page=22', '#page=43']);
+  assert.deepEqual(linked('PDF p. 1021, and 12 CFR 217.33'), ['#page=1021']);
 });
 
 test('calculator inputs and slices', () => {
@@ -134,16 +139,37 @@ test('calculator messages', () => {
 });
 
 /* ---------- Data ---------- */
-const file = new URL('../site/guide.json', import.meta.url);
+const data = JSON.parse(readFileSync(new URL('../site/guide.json', import.meta.url), 'utf8'));
+const items = data.groups.flatMap(g => g.items.map(item => ({ item, name: `${g.id}/${item.id}` })));
 
-test('guide data: every combination of choices resolves', () => {
-  const data = JSON.parse(readFileSync(file, 'utf8'));
-  for (const group of data.groups ?? [data]) {
-    for (const item of group.items) checkItem(item, `${group.id}/${item.id}`);
-    if (group.calculator?.pools) checkCalculator(group.calculator);
-    if (group.calculator?.example) checkOperationalRisk(group.calculator);
-    if (group.table) for (const row of group.table.rows) assert.equal(row.removed + row.counted, 100, 'AOCI phase-in');
+test('guide data', () => {
+  assert.ok(items.length <= 25, `${items.length} items. Cut or combine before adding.`);
+  assert.equal(new Set(items.map(i => i.name)).size, items.length, 'ids are unique');
+  for (const { item, name } of items) item.calculator ? checkCalculator(item.calculator) : checkItem(item, name);
+});
+
+/* Every address of the guide before December 2026. */
+test('old guide addresses open an item that exists', () => {
+  const old = { lending: 'first-lien-home-loans junior-liens commercial-real-estate construction-and-land multifamily-and-presold corporate-loans project-finance equipment-and-commodity-finance consumer-loans credit-cards past-due-loans',
+    commitments: 'undrawn-commitments unused-card-limits guarantees-letters-of-credit cash-and-gold us-government foreign-governments us-states-and-cities foreign-states-and-cities government-sponsored-enterprises deferred-tax-assets other-assets',
+    securitization: 'calculator resecuritizations npl-deals nth-to-default look-through gross-up due-diligence missing-data',
+    'banks-equity': 'bank-exposures bank-capital-and-tlac-debt equity-holdings investment-funds mortgage-servicing',
+    trading: 'market-risk-scope market-risk-measure cva-scope cva-approach derivatives-exposure repo-exposure',
+    'operational-risk': 'operational-risk-charge', aoci: 'aoci-scope aoci-phase-in aoci-stays-out' };
+  const names = items.map(i => i.name), none = new URLSearchParams();
+  let count = 0;
+  for (const [group, ids] of Object.entries(old)) {
+    assert.ok(data.groups.some(g => g.id === (MOVED[group] ?? group)), group);
+    for (const id of ids.split(' ')) {
+      const now = moved(['guide', group, id], none)?.replace('#/guide/', '') ?? `${group}/${id}`;
+      assert.ok(names.includes(now), `${group}/${id} -> ${now}`);
+      count++;
+    }
   }
+  assert.equal(count, 45, '44 items and the calculator');
+  for (const name of names) assert.equal(moved(['guide', ...name.split('/')], none), null, `${name} is not redirected`);
+  assert.equal(moved(['guide', 'securitization', 'calculator'], new URLSearchParams('pool=corporate&a=8')), '#/guide/securities/securitizations?pool=corporate&a=8');
+  assert.equal(moved(['guide', 'constructor'], none), null);
 });
 
 function checkSource(source, name) {
@@ -154,26 +180,19 @@ function checkSource(source, name) {
 
 function checkItem(item, name) {
   for (const key of ['id', 'title', 'about', 'leavesOut']) assert.ok(item[key], `${name}: ${key}`);
+  assert.ok(!item.rows !== !item.choice, `${name}: rows or a choice, not both`);
+  assert.ok(item.details.length >= 1 && item.details.length <= 5, `${name}: ${item.details.length} conditions. Five at most.`);
+  if (item.choice) assert.ok(item.choice.label && item.choice.options.every(o => o.id && o.label && o.rows.length), `${name}: choice`);
+  for (const r of allRows(item)) {
+    assert.ok(r.name, `${name}: a row without a name`);
+    for (const side of ['sa', 'erba']) assert.ok(typeof r[side] === 'string' ? r[side] : r[side] >= 0 && r[side] <= 1250, `${name}: ${r.name} ${side}`);
+  }
+  for (const side of ['sa', 'erba']) checkSource(item[side], `${name} ${side}`);
+  if (item.map) assert.ok(item.map.sa && item.map.erba, `${name}: map`);
+  if (item.table) assert.ok(item.table.title && item.table.rows.every(r => r.length === item.table.columns.length), `${name}: table`);
   if (item.opRisk) {
     const { points, percent, appliesTo, page } = item.opRisk;
     assert.ok((points > 0) !== (percent > 0) && appliesTo && Number.isInteger(page), `${name}: opRisk needs points or percent, appliesTo and page`);
-  }
-  assert.ok(item.choices.length <= 4, `${name}: more than 4 choices`);
-  const known = Object.fromEntries(item.choices.map(c => [c.id, c.options.map(o => o[0])]));
-  const picks = item.choices.reduce((all, c) => all.flatMap(pick => known[c.id].map(o => ({ ...pick, [c.id]: o }))), [{}]);
-  for (const approach of ['sa', 'erba']) {
-    const { rules } = item[approach], used = new Set();
-    checkSource(item[approach], `${name} ${approach}`);
-    for (const rule of rules) for (const [id, options] of Object.entries(rule.when ?? {})) {
-      assert.ok(Array.isArray(options) && options.every(o => known[id]?.includes(o)), `${name} ${approach}: unknown choice ${id}=${options}`);
-    }
-    for (const pick of picks) {
-      const rule = rules.find(r => Object.entries(r.when ?? {}).every(([id, options]) => options.includes(pick[id])));
-      assert.ok(rule, `${name} ${approach}: no rule for ${JSON.stringify(pick)}`);
-      assert.ok(rule.text ? rule.rw === undefined : rule.rw >= 0 && rule.rw <= 1250, `${name} ${approach}: ${JSON.stringify(rule)}`);
-      used.add(rule);
-    }
-    assert.equal(used.size, rules.length, `${name} ${approach}: a rule is never reached`);
   }
 }
 
@@ -204,15 +223,21 @@ function checkCalculator({ sources, constants, kinds, pools, defaults }) {
   }
 }
 
-/* Recalculates the worked example from its inputs with the rule's constants, __.150(a) to (c). */
-function checkOperationalRisk({ constants, example }) {
-  const c = Object.fromEntries(Object.entries(constants).map(([id, constant]) => [id, constant.value]));
-  const x = Object.fromEntries(example.inputs.map(i => [i.id, i.value]));
-  near(c.base2, c.rate1 * c.threshold1, 1e-9, 'no jump at the first threshold');
-  near(c.base3, c.base2 + c.rate2 * (c.threshold2 - c.threshold1), 1e-9, 'no jump at the second threshold');
-  const interest = Math.min(Math.abs(x.interestIncome - x.interestExpense), c.interestCap * x.earningAssets) + x.dividends;
-  const other = Math.abs(x.nonInterestIncome + x.htmGains + x.afsGains - x.expense - c.feeReduction * (x.feeIncome - x.feeExpense)) + x.losses;
-  const bi = interest + other;
-  const charge = bi <= c.threshold1 ? c.rate1 * bi : bi <= c.threshold2 ? c.base2 + c.rate2 * (bi - c.threshold1) : c.base3 + c.rate3 * (bi - c.threshold2);
-  assert.deepEqual(example.steps.slice(-3).map(s => s.value), [bi, charge, charge * c.rwaMultiplier].map(n => Number(n.toFixed(6))));
-}
+const find = name => items.find(i => i.name === name).item;
+
+test('worked numbers in the text', () => {
+  const says = (name, ...parts) => { const text = find(name).details.join(' '); for (const p of parts) assert.ok(text.includes(p), `${name}: ${p}`); };
+  const charge = 0.12 * 1 + 0.15 * (19 - 1);  // __.150(b), p. 1106 and 1107
+  says('start/operational-risk', `$${charge.toFixed(2)} billion`, `$${(charge * 12.5).toFixed(2)} billion`);
+  says('lending/credit-cards', `$${(1000 + 0.05 * 14000).toLocaleString('en-US')}`, `$${0.45 * 1700}`, `$${0.9 * 1000}`);
+  says('lending/commitments-and-guarantees', ...[0.95, 1, 0.65].map(rw => `$${(400000 * rw).toLocaleString('en-US')}`));
+});
+
+/* Mortgage insurance takes 5 points off above 80% loan-to-value: Tables 7 and 8 of both approaches (p. 1012, 1546 and 1547). */
+test('home loans', () => {
+  const [no, yes] = find('lending/first-lien-home-loans').choice.options.map(o => o.rows);
+  const last = (rows, side) => rows.slice(3).map(r => r[side] - 5);
+  assert.deepEqual([last(no, 'erba'), last(yes, 'erba')], [[35, 45, 65], [55, 70, 100]]);
+  assert.deepEqual([last(no, 'sa'), last(yes, 'sa')], [[40, 50, 70], [60, 75, 105]]);
+  for (const r of [...no, ...yes]) assert.equal(r.sa - r.erba, 5, 'SA is always 5 points higher (p. 77)');
+});

@@ -64,6 +64,8 @@ A bank that stops qualifying has four quarters to recover or return to the full 
 ## How it is calculated
 Each risk-based ratio divides capital by RWA. RWA is the sum of each exposure times its risk weight. Off-balance-sheet items are first multiplied by a credit conversion factor.
 
+The [final rule guide](#/guide) has the risk weights that apply from January 1, 2028, item by item.
+
 **Standardized risk weights in force (12 CFR 217.32 and 217.52)**
 
 | Exposure | Risk weight |

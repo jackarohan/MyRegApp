@@ -1,32 +1,50 @@
-/* The final rule guide: a map of every exposure, one view per item, and the securitization calculator.
+/* The final rule guide: a map of every item, one page per item with all its answers in one table, and the securitization calculator.
    Every number comes from guide.json. The formula is in sec-sa.js. app.js draws what guide.draw returns.
    The first half is plain logic with no DOM, tested by scripts/guide-test.mjs. */
 import { secSA, poolKg, poolKa, poolRiskWeight, lookThrough, KINDS } from './sec-sa.js';
 
 /* ---------- Lookup ---------- */
 
-/* The first rule whose conditions all hold. A rule without "when" is the default. */
-export const findRule = (rules, picks) =>
-  rules.find(r => Object.entries(r.when ?? {}).every(([id, options]) => options.includes(picks[id])));
+/* An item's table rows, { name, sa, erba, note?, factor? }: a number is a risk weight in percent, or a conversion factor if
+   "factor" is set. Text is an answer in words. An item with a choice has rows for each option. */
+export const optionOf = ({ choice }, params) => choice?.options.find(o => o.id === params.get(choice.id)) ?? choice?.options[0];
+export const allRows = item => item.choice ? item.choice.options.flatMap(o => o.rows) : item.rows ?? [];
 
-/* The chosen option of each choice: from the address if valid, otherwise the first option. */
-export const picksFrom = (item, params) => Object.fromEntries(item.choices.map(({ id, options }) =>
-  [id, options.some(o => o[0] === params.get(id)) ? params.get(id) : options[0][0]]));
-
-export const allPicks = item => item.choices.reduce((all, { id, options }) =>
-  all.flatMap(picks => options.map(o => ({ ...picks, [id]: o[0] }))), [{}]);
-
-/* Every result one approach can give: the lowest and highest number, and whether some answers are words. */
-export function range(item, approach) {
-  const rules = allPicks(item).map(picks => findRule(item[approach].rules, picks));
-  const numbers = rules.filter(r => r.rw !== undefined).map(r => r.rw);
-  return { low: Math.min(...numbers), high: Math.max(...numbers), numbers: numbers.length > 0, words: rules.some(r => r.text) };
+/* The lowest and highest number one approach can give, or null if there is none. Conversion factors count only when nothing else does. */
+export function range(item, side) {
+  const numbered = allRows(item).filter(r => typeof r[side] === 'number'), weights = numbered.filter(r => !r.factor);
+  const values = (weights.length ? weights : numbered).map(r => r[side]);
+  return values.length ? { low: Math.min(...values), high: Math.max(...values), factors: !weights.length } : null;
 }
 
-/* The largest difference in risk weight at the same choices. Conversion factors are not risk weights, so they give 0. */
-export const gap = item => item.unit ? 0 : Math.max(0, ...allPicks(item).map(picks =>
-  Math.abs(findRule(item.sa.rules, picks).rw - findRule(item.erba.rules, picks).rw) || 0));
-export const LARGE_GAP = 40;
+/* True when every answer is the same under both approaches. "map" marks an item whose answers need more than that. */
+export const same = item => !item.map && allRows(item).every(r => r.sa === r.erba);
+
+/* Addresses from before the guide was shortened in December 2026 -> the item or group that covers them now. */
+export const MOVED = {
+  'lending/project-finance': 'lending/corporate-loans', 'lending/equipment-and-commodity-finance': 'lending/corporate-loans',
+  commitments: 'lending', 'commitments/undrawn-commitments': 'lending/commitments-and-guarantees',
+  'commitments/unused-card-limits': 'lending/credit-cards', 'commitments/guarantees-letters-of-credit': 'lending/commitments-and-guarantees',
+  'commitments/cash-and-gold': 'other-assets/cash-and-other', 'commitments/us-government': 'securities/us-government',
+  'commitments/foreign-governments': 'securities/foreign-governments', 'commitments/us-states-and-cities': 'securities/us-government',
+  'commitments/foreign-states-and-cities': 'securities/foreign-governments', 'commitments/government-sponsored-enterprises': 'securities/us-government',
+  'commitments/deferred-tax-assets': 'other-assets/deferred-tax', 'commitments/other-assets': 'other-assets/cash-and-other',
+  securitization: 'securities', ...Object.fromEntries(['calculator', 'resecuritizations', 'npl-deals', 'nth-to-default', 'look-through', 'gross-up',
+    'due-diligence', 'missing-data'].map(id => [`securitization/${id}`, 'securities/securitizations'])),
+  'banks-equity': 'securities', 'banks-equity/bank-exposures': 'securities/banks', 'banks-equity/bank-capital-and-tlac-debt': 'securities/banks',
+  'banks-equity/equity-holdings': 'other-assets/equity-and-funds', 'banks-equity/investment-funds': 'other-assets/equity-and-funds',
+  'banks-equity/mortgage-servicing': 'other-assets/mortgage-servicing',
+  ...Object.fromEntries(['market-risk-scope', 'market-risk-measure', 'cva-scope', 'cva-approach'].map(id => [`trading/${id}`, 'trading/market-risk-and-cva'])),
+  'trading/derivatives-exposure': 'trading/derivatives-and-repo', 'trading/repo-exposure': 'trading/derivatives-and-repo',
+  'operational-risk': 'start', 'operational-risk/operational-risk-charge': 'start/operational-risk',
+  aoci: 'start', ...Object.fromEntries(['aoci-scope', 'aoci-phase-in', 'aoci-stays-out'].map(id => [`aoci/${id}`, 'start/aoci'])),
+};
+
+/* The new address for an old one, or null. A saved calculator link keeps its inputs. */
+export function moved([, ...path], params) {
+  const old = path.join('/'), to = Object.hasOwn(MOVED, old) ? MOVED[old] : null;
+  return to && `#/guide/${to}${old === 'securitization/calculator' && String(params) ? `?${params}` : ''}`;
+}
 
 /* Reads the calculator's inputs, which are percents as typed. Returns { values } as shares, or { errors } by input id. */
 export function readInputs(typed) {
@@ -55,19 +73,18 @@ export function sliceUp({ rw, pastDue }, { a, d, w }) {
 
 const NAMES = { sa: 'Standardized (SA)', erba: 'Expanded (ERBA)' };
 const SIDES = Object.keys(NAMES);
-const NOT_RISK_WEIGHTS = ['trading', 'operational-risk', 'aoci'];  // groups whose answers are not risk weights
 let data = null;           // guide.json, or null until it loads
 
 const esc = text => String(text ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const percent = n => `${n.toLocaleString('en-US', { maximumFractionDigits: 1 })}%`;
 const share = n => `${(n * 100).toLocaleString('en-US', { maximumFractionDigits: 2 })}%`;
 const outside = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
-const pdf = (page, text = page) => outside(`${data.source.url}#page=${page}`, text);
+const pdf = (page, text = page) => outside(`${data?.source.url ?? ''}#page=${page}`, text);
 const paragraphs = list => list.filter(Boolean).map(t => `<p>${prose(t)}</p>`).join('');
 const bullets = list => `<ul>${list.map(t => `<li>${prose(t)}</li>`).join('')}</ul>`;
 
 /* Escapes text and links the page numbers in "PDF p. 1014, 1022 and 1543". */
-const prose = text => esc(text).replace(/PDF p\. \d+(?:(?:, | and |, and | to )\d+)*/g, cited => cited.replace(/\d+/g, n => pdf(n)));
+export const prose = text => esc(text).replace(/PDF p\. \d+(?:(?:, | and |, and | to )\d+\b(?! CFR))*/g, cited => cited.replace(/\d+/g, n => pdf(n)));
 
 /* [1544, 1545, 1546, 1583] -> links "1544 to 1546" and "1583" */
 function pageLinks(pages) {
@@ -79,42 +96,43 @@ function pageLinks(pages) {
   return runs.map(([from, to]) => pdf(from, `PDF page${from === to ? ` ${from}` : `s ${from} to ${to}`}`));
 }
 
-const ruleLinks = sources => `<section class="sources"><h2>Read the rule</h2><ul>${SIDES.map(side => {
+/* What the item leaves out, then where the rule text is. */
+const ruleLinks = (item, sources = item) => `<section class="sources"><h2>What this leaves out</h2>${paragraphs([item.leavesOut].flat())}
+  <h3>Read the rule</h3><ul>${SIDES.map(side => {
   const { section, pages, url } = sources[side];
   const links = [...pageLinks(pages), ...(url ? [outside(url, pages.length ? 'eCFR text, for the parts not amended' : 'eCFR text, not amended')] : [])];
   return `<li>${NAMES[side]}: section ${esc(section)}, ${links.join(', ')}</li>`;
 }).join('')}</ul><p class="note">The blank in a section number is the agency's part of title 12: 3 (OCC), 217 (Federal Reserve) or 324 (FDIC).
   The eCFR is the online Code of Federal Regulations.</p></section>`;
 
-/* Stands beside every risk weight. All its wording is in the operational risk group's note. */
-function opRiskNote(group, item) {
-  const { id, note } = data.groups.find(g => g.id === 'operational-risk') ?? {};
-  if (!note || NOT_RISK_WEIGHTS.includes(group.id)) return '';
-  const average = item?.opRisk;
-  const text = !average ? note.withoutAverage : average.points ? note.withAverage : note.withPercent;
-  return `<p class="g-op">${esc(text.replace(/\{(\w+)\}/g, (_, key) => average[key]))}
-    ${average ? `${pdf(average.page, `PDF page ${average.page}`)} · ` : ''}<a href="#/guide/${id}">Operational risk</a></p>`;
+/* Stands beside every comparison of risk weights. Its wording is "opRisk" at the top of guide.json. */
+function opRiskNote({ opRisk: average }) {
+  const text = data.opRisk[!average ? 'none' : average.points ? 'points' : 'percent'].replace(/\{(\w+)\}/g, (_, key) => average[key]);
+  return `<p class="g-op">${esc(text)} <a href="#/guide/start/operational-risk">Operational risk</a></p>`;
 }
 
-/* Cells are HTML. */
-const table = (title, head, rows) => `<div class="table" tabindex="0" role="region" aria-label="${esc(title || 'Table')}"><table>${title ? `<caption>${esc(title)}</caption>` : ''}
-  <thead><tr>${head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
-  <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-
-/* A group's own table (AOCI) and worked example (operational risk), shown on each of its item views. */
-function extras({ table: t, calculator: c, publishedAverages: averages }) {
-  const cited = ({ section, pages }) => `Section ${esc(section)}, ${pageLinks(pages).join(', ')}.`;
-  return `${t ? `<section class="sources"><h2>${esc(t.title)}</h2>${table('', t.columns, t.rows.map(row =>
-    Object.values(row).map(v => typeof v === 'number' ? percent(v) : esc(v))))}<p class="note">${prose(t.note)} ${cited(t)}</p></section>` : ''}
-    ${c?.example ? `<section class="sources"><h2>How the charge is calculated</h2><p>${prose(c.about)}</p>
-      <ul>${c.formula.map(f => `<li><strong>${esc(f.label)}:</strong> ${prose(f.text)}. ${cited(f)}</li>`).join('')}</ul>
-      <h3>Worked example</h3><p>${prose(c.example.label)}</p>
-      ${table(`The bank's figures, in ${c.unit}`, ['Figure', 'Amount'], c.example.inputs.map(i => [esc(i.label), i.value]))}
-      ${table(`The calculation, in ${c.unit}`, ['Step', 'Work', 'Result'], c.example.steps.map(s => [esc(s.label), esc(s.work), s.value]))}
-      <p><strong>${prose(c.example.result)}</strong></p></section>` : ''}
-    ${averages ? `<section class="sources"><h2>Averages from the agencies' figures</h2>${table('', ['Applies to', 'Average'], averages.map(p => [esc(p.appliesTo),
-    `<strong>${p.points ? `${p.points} points of risk weight` : `${p.percent}% of credit risk-weighted assets`}</strong><br>${prose(p.measures)} ${pdf(p.page, `PDF page ${p.page}`)}`]))}</section>` : ''}`;
+/* Every answer of an item. Long answers in words go under their row's name, numbers and short words beside it. */
+function answers(item, rows) {
+  const wordy = rows.some(r => r.sa !== r.erba && SIDES.some(side => String(r[side]).length > 16));
+  const both = r => typeof r.sa === 'string' && r.sa === r.erba;
+  const cell = value => typeof value === 'number' ? `<td><strong>${percent(value)}</strong></td>` : `<td>${esc(value)}</td>`;
+  const name = r => esc(r.name) + (r.note ? `<span class="note">${prose(r.note)}</span>` : '');
+  const body = rows.map(r => {
+    const cells = both(r) ? `<td colspan="2">${wordy ? 'Both: ' : ''}${esc(r.sa)}</td>` : cell(r.sa) + cell(r.erba);
+    return wordy ? `<tbody><tr><th scope="rowgroup" colspan="2">${name(r)}</th></tr><tr>${cells}</tr></tbody>` : `<tr><th scope="row">${name(r)}</th>${cells}</tr>`;
+  }).join('');
+  const kinds = [rows.some(r => typeof r.sa === 'number' && !r.factor) && 'risk weights', rows.some(r => r.factor) && 'conversion factors'].filter(Boolean).join(' and ');
+  const caption = item.caption ?? (kinds ? `${kinds[0].toUpperCase()}${kinds.slice(1)}, standardized (SA) and expanded (ERBA)${kinds.startsWith('risk') ? '. ERBA leaves out operational risk.' : ''}` : 'The answer under each approach');
+  return `<table class="g-answers${wordy ? ' wordy' : ''}"><caption>${esc(caption)}</caption>
+    <thead><tr>${wordy ? SIDES.map(side => `<th scope="col">${NAMES[side]}</th>`).join('') : `<th scope="col">${esc(item.by ?? '')}</th><th scope="col">SA</th><th scope="col">ERBA</th>`}</tr></thead>
+    ${wordy ? body : `<tbody>${body}</tbody>`}</table>`;
 }
+
+/* A second table that some items carry, such as the AOCI phase-in. */
+const extraTable = ({ title, columns, rows, note }) => `<section class="sources"><h2>${esc(title)}</h2><table class="g-extra" aria-label="${esc(title)}">
+  <thead><tr>${columns.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+  <tbody>${rows.map(([first, ...rest]) => `<tr><th scope="row">${esc(first)}</th>${rest.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  <p class="note">${prose(note)}</p></section>`;
 
 const card = (side, big, small) =>
   `<div class="g-card"><span>${NAMES[side]}</span>${big}${small ? `<span>${small}</span>` : ''}</div>`;
@@ -122,42 +140,36 @@ const card = (side, big, small) =>
 /* One line under both cards. It stays on screen with them. */
 const caption = text => `<p class="g-cap">${text}. ERBA figure excludes operational risk.</p>`;
 
-function results(group, item, picks) {
-  const rules = SIDES.map(side => findRule(item[side].rules, picks));
-  const cards = rules.map((r, i) => card(SIDES[i], r.text ? `<p>${esc(r.text)}</p>` : `<strong>${percent(r.rw)}</strong>`));
-  const under = NOT_RISK_WEIGHTS.includes(group.id) ? '' : caption(item.unit ? 'Conversion factors' : 'Risk weights');
-  const notes = rules.map((r, i) => r.note ? `<p class="note">${NAMES[SIDES[i]]}: ${prose(r.note)}</p>` : '');
-  return { cards: cards.join('') + under, notes: notes.join(''), pinned: rules.every(r => !r.text) };
-}
+const choiceButtons = ({ id, label, options }, picked) => `<form class="g-choices"><fieldset><legend>${esc(label)}</legend>${options.map(o =>
+  `<label><input type="radio" name="${esc(id)}" value="${esc(o.id)}"${o === picked ? ' checked' : ''}><span>${esc(o.label)}</span></label>`).join('')}</fieldset></form>`;
 
-const choice = ({ id, label, options }, picked) => options.length > 6
-  ? `<p><label>${esc(label)}<br><select name="${esc(id)}">${options.map(([value, text]) =>
-    `<option value="${esc(value)}"${value === picked ? ' selected' : ''}>${esc(text)}</option>`).join('')}</select></label></p>`
-  : `<fieldset><legend>${esc(label)}</legend>${options.map(([value, text]) =>
-    `<label><input type="radio" name="${esc(id)}" value="${esc(value)}"${value === picked ? ' checked' : ''}><span>${esc(text)}</span></label>`).join('')}</fieldset>`;
-
-/* Item views and the calculator share this layout. On phones: results, note, choices. On desktops: choices left, results right. */
-const picker = (cards, pinned, notes, choices) => `<div class="g-picker">
-  <div class="g-cards${pinned ? ' pinned' : ''}" aria-live="polite">${cards}</div>
+/* The calculator's layout. On phones: results, note, inputs. On desktops: inputs left, results right. */
+const picker = (cards, notes, choices) => `<div class="g-picker">
+  <div class="g-cards pinned" aria-live="polite">${cards}</div>
   <div class="g-notes">${notes}</div><form class="g-choices">${choices}</form></div>`;
 
-const back = '<a class="up" href="#/guide">‹ Final rule guide</a>';
+const back = group => `<a class="up" href="#/guide/${group.id}">‹ Final rule guide</a>`;
+
+function nextLink(group, item) {
+  const next = group.items[group.items.indexOf(item) + 1];
+  return next ? `<p class="g-next">Next in ${esc(group.title)}: <a href="#/guide/${group.id}/${next.id}">${esc(next.title)}</a></p>` : '';
+}
 
 function itemView(group, item, params) {
-  const picks = picksFrom(item, params), { cards, notes, pinned } = results(group, item, picks);
+  const option = optionOf(item, params), rows = item.rows ?? option.rows;
   return {
     title: item.title,
-    html: `<article class="guide">${back}<h1>${esc(item.title)}</h1><p class="lead">${prose(item.about)}</p>
-      ${picker(cards, pinned, `<div id="g-why">${notes}</div>${opRiskNote(group, item)}`, item.choices.map(c => choice(c, picks[c.id])).join(''))}
-      ${extras(group)}
-      ${item.details?.length ? `<section><h2>Conditions and exceptions</h2>${bullets(item.details)}</section>` : ''}
-      <section><h2>What this leaves out</h2>${paragraphs([item.leavesOut])}</section>
-      ${ruleLinks(item)}</article>`,
-    mount: main => onChange(main, `${group.id}/${item.id}`, 'change', picked => {
-      const next = results(group, item, picked);
-      main.querySelector('.g-cards').classList.toggle('pinned', next.pinned);
-      main.querySelector('.g-cards').innerHTML = next.cards;
-      main.querySelector('#g-why').innerHTML = next.notes;
+    html: `<article class="guide">${back(group)}<h1>${esc(item.title)}</h1><p class="lead">${prose(item.about)}</p>
+      ${option ? choiceButtons(item.choice, option) : ''}<div id="g-answers">${answers(item, rows)}</div><p class="vh" id="g-said" role="status"></p>
+      ${range(item, 'sa') ? opRiskNote(item) : ''}
+      ${item.today ? `<p class="g-today"><strong>Today, standardized:</strong> ${prose(item.today)}. <a href="#/cap-adequacy/how-it-is-calculated">Capital adequacy</a></p>` : ''}
+      ${item.table ? extraTable(item.table) : ''}
+      <section><h2>Conditions</h2>${bullets(item.details)}</section>
+      ${ruleLinks(item)}${nextLink(group, item)}</article>`,
+    mount: main => option && onChange(main, `${group.id}/${item.id}`, 'change', picked => {
+      const now = optionOf(item, new Map(Object.entries(picked)));
+      main.querySelector('#g-answers').innerHTML = answers(item, now.rows);
+      main.querySelector('#g-said').textContent = `Table changed: ${now.label}`;
     }),
   };
 }
@@ -216,12 +228,12 @@ function calculate({ pools }, typed) {
       ${bullets([...SIDES.map(side => `${NAMES[side]}: loans that are paying ${pool[side].rw}%, past due loans ${pool[side].pastDue.rw}%, pool average ${percent(result[side].average)}. KA, the pool's capital charge including delinquencies, is ${share(result[side].ka)}.`),
     ...messages])}
       ${pool.note ? `<p class="note">About this pool: ${prose(pool.note)}</p>` : ''}
-      ${values.w >= 0.9 ? '<p>At 90% or more delinquent, the deal may count as a non-performing loan securitization, with a floor of 100% instead of 20%. <a href="#/guide/securitization/npl-deals">Non-performing loan deals</a></p>' : ''}`,
+      ${values.w >= 0.9 ? '<p>At 90% or more delinquent, the deal may count as a non-performing loan securitization, with a floor of 100% instead of 20%.</p>' : ''}`,
   };
 }
 
-function calculatorView(group, params) {
-  const c = group.calculator, middle = c.defaults.slices[1];
+function calculatorView(group, item, params) {
+  const c = item.calculator, middle = c.defaults.slices[1];
   const first = { pool: c.pools[0].id, a: middle.a * 100, d: middle.d * 100, w: c.defaults.w * 100 };
   const typed = Object.fromEntries(Object.keys(first).map(id => [id, params.get(id) ?? first[id]]));
   if (!c.pools.some(p => p.id === typed.pool)) typed.pool = first.pool;
@@ -229,25 +241,22 @@ function calculatorView(group, params) {
   const field = (id, label) => `<p><label for="g-${id}">${label}</label><span class="g-field"><input id="g-${id}" name="${id}" inputmode="decimal"
     autocomplete="off" value="${esc(typed[id])}" aria-describedby="g-${id}-error"> %</span><span class="g-error" id="g-${id}-error">${errors[id] ?? ''}</span></p>`;
   return {
-    title: 'Securitization calculator',
-    html: `<article class="guide">${back}<h1>Securitization calculator</h1><p class="lead">${prose(c.about)}</p>
-      ${picker(cards, true, `<div id="g-why">${why}</div>${opRiskNote(group)}`, `<p><label>Loans in the pool<br><select name="pool">${c.pools.map(p =>
+    title: item.title,
+    html: `<article class="guide">${back(group)}<h1>${esc(item.title)}</h1><p class="lead">${prose(item.about)}</p>
+      ${picker(cards, `<div id="g-why">${why}</div>${opRiskNote(item)}`, `<p><label>Loans in the pool<br><select name="pool">${c.pools.map(p =>
     `<option value="${esc(p.id)}"${p.id === typed.pool ? ' selected' : ''}>${esc(p.label)}</option>`).join('')}</select></label></p>
         ${field('a', 'Your slice starts to lose money when pool losses pass (A)')}
         ${field('d', 'Your slice is wiped out when pool losses reach (D)')}
         ${field('w', 'Share of the pool that is delinquent (W)')}
         <p class="note">${prose(c.defaults.note)}</p>`)}
       <section class="sources" id="g-picture">${picture}</section>
-      <section><h2>Special cases this does not calculate</h2><ul>${group.items.map(i =>
-    `<li><a href="#/guide/${group.id}/${i.id}">${esc(i.title)}</a>. ${prose(i.about)}</li>`).join('')}</ul></section>
-      <section><h2>What this leaves out</h2>${paragraphs([c.leavesOut])}</section>
       <section><h2>How the formula works</h2>${bullets([...c.inputs.map(i => i.label), ...c.steps.map(s => `${s.when}: ${s.result}.`),
     `Here p is ${c.kinds.standard.p} and the floor is ${c.kinds.standard.floor}%.`, c.constants.missingData.label.replace(/^Risk weight/, 'The risk weight is 1,250%'), c.seniorLookThrough.text])}
         <h3>How this site reads D</h3>${paragraphs([c.detachment])}</section>
       <section><h2>The same under both approaches</h2>${bullets(c.same)}</section>
       <section><h2>Different</h2>${bullets(c.different.map(d => d.text))}</section>
-      ${ruleLinks(c.sources)}</article>`,
-    mount: main => onChange(main, `${group.id}/calculator`, 'input', picked => {
+      ${ruleLinks({ leavesOut: [c.special, c.leavesOut] }, c.sources)}${nextLink(group, item)}</article>`,
+    mount: main => onChange(main, `${group.id}/${item.id}`, 'input', picked => {
       const next = calculate(c, picked);
       main.querySelector('.g-cards').innerHTML = next.cards;
       main.querySelector('#g-why').innerHTML = next.why;
@@ -262,50 +271,49 @@ function calculatorView(group, params) {
 
 /* ---------- Map and routes ---------- */
 
-const hasPools = group => Boolean(group.calculator?.pools);
-
 function rangeText(item, side) {
-  const { low, high, numbers, words } = range(item, side);
-  if (!numbers) return 'In words';
-  return `${low === high ? percent(low) : `${low}% to ${percent(high)}`}${words ? ', or in words' : ''}`;
+  const found = range(item, side);
+  if (!found) return '';
+  return found.low === found.high ? percent(found.low) : `${found.low} to ${percent(found.high)}`;
+}
+
+/* What the map shows beside an item's name. Items answered only in words show nothing. */
+function mapCells(item) {
+  const sa = item.map?.sa ?? rangeText(item, 'sa'), erba = item.map?.erba ?? rangeText(item, 'erba');
+  if (!sa) return '';
+  return same(item) ? `<span class="both">${sa}, same for both</span>` : `<span><span class="vh">SA </span>${esc(sa)}</span><span><span class="vh">ERBA </span>${esc(erba)}</span>`;
 }
 
 function mapView() {
-  const row = (url, title, sa, erba, tag) => `<li><a href="${url}"><span>${esc(title)}${tag ? `<small>${tag}</small>` : ''}</span>
-    <span><span class="vh">SA </span>${sa}</span><span><span class="vh">ERBA </span>${erba}</span></a></li>`;
-  const sections = data.groups.map(group => `<section id="/guide/${esc(group.id)}"><h2>${esc(group.title)}</h2>
-    <ul class="g-map">
-    ${hasPools(group) ? row(`#/guide/${group.id}/calculator`, 'Securitization calculator', '20% to 1,250%', '20% to 1,250%') : ''}
-    ${group.items.map(item => row(`#/guide/${group.id}/${item.id}`, item.title, rangeText(item, 'sa'), rangeText(item, 'erba'),
-    gap(item) >= LARGE_GAP ? `Up to ${percent(gap(item)).slice(0, -1)} points apart` : item.unit ? `A ${esc(item.unit)}` : '')).join('')}</ul></section>`);
+  const row = (group, item) => `<li><a href="#/guide/${group.id}/${item.id}"><span>${esc(item.title)}${
+    range(item, 'sa')?.factors ? '<small>Conversion factors</small>' : ''}</span>${mapCells(item)}</a></li>`;
   return {
     title: 'Final rule guide',
     html: `<div class="guide"><h1>Final rule guide</h1>
       <p class="lead">Risk weights under the two approaches in the ${outside(data.source.url, 'final capital rule')}, effective January 1, 2028.
-        <a href="#/cap-adequacy">Capital adequacy</a> has the rule in force.</p>
-      <ul><li><strong>Standardized (SA):</strong> most banks. No separate operational risk charge, but some weights were set higher to allow for it.</li>
-        <li><strong>Expanded (ERBA):</strong> Category I and II banks, and any bank that elects it. <strong>Its numbers here leave out operational risk</strong>, which needs separate capital.</li></ul>
-      <p class="note">Points apart are for the same choices. “In words” means the answer is not one number.</p>
-      <div class="g-head" aria-hidden="true"><span></span><span>SA</span><span>ERBA</span></div>${sections.join('')}</div>`,
+        <a href="#/cap-adequacy/how-it-is-calculated">Today's risk weights</a> are in Capital adequacy.</p>
+      <ul><li><strong>Standardized (SA):</strong> banks outside Categories I and II, unless they choose ERBA or use the community bank leverage ratio. No separate operational risk charge, but some weights were set higher to allow for it.</li>
+        <li><strong>Expanded (ERBA):</strong> Category I and II banks, and any bank that chooses it. <strong>Its numbers here leave out operational risk</strong>, which needs separate capital.</li></ul>
+      <div class="g-head" aria-hidden="true"><span>ERBA leaves out operational risk</span><span>SA</span><span>ERBA</span></div>
+      ${data.groups.map(group => `<section id="/guide/${esc(group.id)}"><h2>${esc(group.title)}</h2>
+        <ul class="g-map">${group.items.map(item => row(group, item)).join('')}</ul></section>`).join('')}</div>`,
   };
 }
 
 function draw([, groupId, itemId], params) {
   if (!data) return { title: 'Final rule guide', html: '<h1>The guide could not be loaded</h1><p>Check your connection and reload.</p>' };
   const group = data.groups.find(g => g.id === groupId), item = group?.items.find(i => i.id === itemId);
-  if (item) return itemView(group, item, params);
-  return group && itemId === 'calculator' && hasPools(group) ? calculatorView(group, params) : mapView();
+  return !item ? mapView() : item.calculator ? calculatorView(group, item, params) : itemView(group, item, params);
 }
 
 /* Items as { url, title, tag, text, also } for the site search. */
-const entries = () => !data ? [] : [{ url: '#/guide', title: 'Final rule guide', also: 'risk weights 2028 ERBA SA', tag: 'Final rule guide',
+const entries = () => !data ? [] : [{ url: '#/guide', title: 'Final rule guide', also: 'risk weights 2028 ERBA SA',
   text: 'Risk weights under the standardized and expanded approaches from January 1, 2028, exposure by exposure.' },
-...data.groups.flatMap(g => [
-  ...(hasPools(g) ? [{ url: `#/guide/${g.id}/calculator`, title: 'Securitization calculator', also: 'tranche', text: g.calculator.about }] : []),
-  ...g.items.map(i => ({ url: `#/guide/${g.id}/${i.id}`, title: i.title, also: i.also, text: i.about }))].map(e => ({ ...e, tag: 'Final rule guide' })))];
+...data.groups.flatMap(g => g.items.map(i => ({ url: `#/guide/${g.id}/${i.id}`, title: i.title, also: i.also, text: i.about })))]
+  .map(e => ({ ...e, tag: 'Final rule guide' }));
 
 let loading;
 const load = () => loading ??= fetch('/guide.json').then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)))
   .then(json => { data = json; }).catch(error => { loading = null; console.warn(`/guide.json: ${error.message}`); });
 
-export const guide = { draw, load, entries };
+export const guide = { draw, load, entries, moved };

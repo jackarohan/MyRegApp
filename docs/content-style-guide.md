@@ -50,3 +50,15 @@ Sections, in this order, only as needed: In short, Who it applies to, Requiremen
 
 ## Glossary: `site/glossary.md`
 `**CET1**: Definition in one or two sentences.` One term per line, alphabetical, a blank line between.
+
+## Final rule guide: `site/guide.json`
+A reference for most cases, not every case. At most 25 items, one table per item, five conditions per item at most. Name a rare case in `leavesOut` instead of adding it.
+```
+"title": "Business loans",
+"today": "100%",
+"by": "Type of loan",
+"rows": [ { "name": "Investment grade company", "sa": 95, "erba": 65, "note": "optional" } ],
+"details": ["Conditions that commonly change the number. What happens if it does not qualify comes first."],
+"leavesOut": "One line."
+```
+In a row, a number is a risk weight in percent, or a conversion factor with `"factor": true`. Text is an answer in words. `sa` and `erba` below the rows hold the rule section and PDF pages. `today` is today's standardized weight, copied from the Capital Adequacy page. Delete that field everywhere in 2028. If an item's id changes, add its old address to `MOVED` in `site/guide.js`.

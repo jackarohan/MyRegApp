@@ -377,9 +377,11 @@ function parseHash() {
 const NO_KEY_CONCEPTS = ['endgame', 'gsib', 'scb'];
 const HAD_CALCULATION = ['cap-adequacy', 'eslr', 'gsib', 'lcr', 'nsfr', 'scb', 'sccl', 'stress-testing'];
 
-function oldAddress({ parts: [first, id, n], query }) {
+function oldAddress({ parts, params, query }) {
+  const [first, id, n] = parts;
   const search = query ? `#/?q=${encodeURIComponent(query)}` : '';
   if (first === 'explorer') return VIEWS.guide ? '#/guide' : '#/endgame';
+  if (first === 'guide') return guide.moved(parts, params);
   if (first === 'changing') return '#/timeline';
   if (first === 'start') return '#/';
   if (first === 'glossary' && query) return search;
